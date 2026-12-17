@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🚨 Cumple 29 (Veintitodos) de Jesús · 26 Dic · Alicante</title>
+  <title>Cumple 29 de Jesús · 26 Dic · Alicante</title>
 
-  <!-- Vista previa al compartir el enlace por WhatsApp -->
-  <meta property="og:title" content="🚨 Cumple 29 (Veintitodos) de Jesús · 26 Dic · Alicante" />
-  <meta property="og:description" content="Comida, tardeo y lo que surja. Entra y confirma CUANTO ANTES (antes de que nos quedemos sin mesa en Navidad)." />
+  <!-- Vista previa al compartir por WhatsApp -->
+  <meta property="og:title" content="🚲☕ Cumple 29 (veintitodos) de Jesús · 26 Dic" />
+  <meta property="og:description" content="Alicante · Comida, tardeo y lo que surja. ¡Confirma cuanto antes!" />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-dark: #0f0b16;
-      --card-bg: rgba(25, 19, 38, 0.82);
-      --card-border: rgba(255, 196, 112, 0.24);
-      --accent-gold: #ffb84d;
-      --accent-coral: #ff5e62;
-      --text-main: #f8f5fc;
-      --text-muted: #c2b9cf;
-      --input-bg: rgba(255, 255, 255, 0.06);
-      --success: #34d399;
+      --bg: #14100e;
+      --card: #1e1815;
+      --surface: #28201c;
+      --border: rgba(236, 185, 130, 0.2);
+      --accent: #e8a45e;
+      --accent-2: #d96b43;
+      --cream: #f7efe6;
+      --muted: #b5a699;
+      --ok: #34d399;
     }
 
     * {
@@ -35,21 +35,19 @@
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-dark);
+      background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(255, 94, 98, 0.28), transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(255, 184, 77, 0.24), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.2), transparent 50%);
-      background-attachment: fixed;
-      color: var(--text-main);
+        radial-gradient(circle at 20% 10%, rgba(232, 164, 94, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(217, 107, 67, 0.14), transparent 45%);
+      color: var(--cream);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 28px 16px 56px;
-      line-height: 1.55;
+      padding: 24px 14px 44px;
+      line-height: 1.5;
     }
 
-    #confetti-canvas {
+    #confetti {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -58,796 +56,541 @@
       z-index: 50;
     }
 
-    .container {
-      width: 100%;
-      max-width: 540px;
-      z-index: 10;
-    }
-
     .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
-      padding: 34px 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px 22px 26px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      align-self: flex-start;
     }
 
-    /* Banner de confirmación exitosa tras volver de FormSubmit */
-    .confirmed-banner {
-      display: none;
-      background: rgba(52, 211, 153, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.5);
-      color: #6ee7b7;
+    /* Banner ilustrado de bici y café */
+    .art-banner {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .art-tile {
+      background: linear-gradient(145deg, #2b211c 0%, #201814 100%);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px 18px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.96rem;
-      margin-bottom: 22px;
+      padding: 12px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .confirmed-banner.show {
+    .art-tile svg {
+      width: 100%;
+      max-height: 92px;
       display: block;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 94, 98, 0.16);
-      border: 1px solid rgba(255, 94, 98, 0.45);
-      color: #ff9a9e;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      padding: 7px 14px;
-      border-radius: 999px;
+    .steam {
+      animation: rise 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .steam-2 {
+      animation-delay: 0.6s;
+    }
+
+    .steam-3 {
+      animation-delay: 1.2s;
+    }
+
+    @keyframes rise {
+      0%, 100% {
+        opacity: 0.35;
+        transform: translateY(2px);
+      }
+      50% {
+        opacity: 0.95;
+        transform: translateY(-3px);
+      }
+    }
+
+    /* Cabecera */
+    .hero {
+      text-align: center;
       margin-bottom: 18px;
     }
 
-    .hero {
-      text-align: center;
-      margin-bottom: 24px;
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(232, 164, 94, 0.12);
+      border: 1px solid rgba(232, 164, 94, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     h1 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2.1rem, 7vw, 2.9rem);
+      font-size: clamp(1.9rem, 7vw, 2.45rem);
       line-height: 1.08;
-      letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
 
-    .gradient-text {
-      background: linear-gradient(135deg, #ffd27d 0%, #ff7b54 55%, #ff4d79 100%);
+    h1 span {
+      background: linear-gradient(135deg, #f6c48a 0%, #e07a47 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      display: block;
     }
 
-    .veintitodos {
-      display: inline-block;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #ffe3b3;
-      background: linear-gradient(90deg, rgba(255, 94, 98, 0.25), rgba(255, 184, 77, 0.25));
-      border: 1px dashed rgba(255, 184, 77, 0.5);
-      padding: 5px 15px;
-      border-radius: 999px;
-      margin-top: 6px;
-      margin-bottom: 16px;
-    }
-
-    .intro {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      max-width: 450px;
+    .tagline {
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 390px;
       margin: 0 auto;
     }
 
-    /* Aviso urgente de confirmación */
-    .urgent-box {
-      background: linear-gradient(135deg, rgba(255, 94, 98, 0.18), rgba(255, 184, 77, 0.16));
-      border: 1px solid rgba(255, 184, 77, 0.55);
-      border-radius: 18px;
-      padding: 15px 17px;
-      margin: 22px 0;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .urgent-icon {
-      font-size: 1.45rem;
-      line-height: 1;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .urgent-box strong {
-      display: block;
-      color: #ffd27d;
-      font-size: 0.92rem;
-      margin-bottom: 3px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .urgent-box p {
-      font-size: 0.87rem;
-      color: #f3edf9;
-    }
-
-    .urgent-box a {
-      color: #ffd27d;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Cuenta atrás */
-    .countdown-caption {
+    /* Aviso corto urgente */
+    .urgent {
+      background: rgba(217, 107, 67, 0.14);
+      border: 1px solid rgba(232, 164, 94, 0.45);
+      border-radius: 14px;
+      padding: 11px 14px;
       text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #fbd7ae;
+      margin: 16px 0;
     }
 
+    /* Cuenta atrás compacta */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
-    .time-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 12px 6px;
+    .cd-box {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 9px 4px;
       text-align: center;
     }
 
-    .time-num {
+    .cd-num {
       display: block;
       font-family: 'Syne', sans-serif;
-      font-size: 1.55rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      color: var(--accent-gold);
+      color: var(--accent);
       line-height: 1.1;
     }
 
-    .time-label {
-      font-size: 0.72rem;
+    .cd-lbl {
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-top: 4px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
     }
 
-    /* Info principal */
-    .info-bar {
+    /* Plan resumido en 3 fichas */
+    .plan-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .info-pill {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .info-pill span.label {
-      display: block;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
-
-    .info-pill strong {
-      font-size: 0.96rem;
-      color: #fff;
-    }
-
-    /* El Plan */
-    .section-title {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent-gold);
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .plan-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .plan-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 18px;
-      padding: 14px 16px;
-    }
-
-    .plan-icon {
-      font-size: 1.5rem;
-      line-height: 1;
-      background: rgba(255, 184, 77, 0.12);
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .plan-text h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .plan-text p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .calendar-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: background 0.2s, transform 0.15s;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
 
-    .calendar-btn:hover {
-      background: rgba(255, 255, 255, 0.11);
-      transform: translateY(-1px);
+    .plan-chip {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .plan-chip .ico {
+      font-size: 1.35rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .plan-chip strong {
+      font-size: 0.84rem;
+      display: block;
+      color: var(--cream);
     }
 
     .divider {
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 184, 77, 0.35), transparent);
-      margin: 26px 0;
+      background: var(--border);
+      margin: 20px 0;
     }
 
-    /* Formulario RSVP */
-    .rsvp-note {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: -8px;
-      margin-bottom: 18px;
+    /* Confirmación en 1 clic */
+    .form-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      text-align: center;
     }
 
     form {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #ece7f5;
+      gap: 11px;
     }
 
     input[type="text"],
-    select,
-    textarea {
+    select {
       width: 100%;
-      background: var(--input-bg);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 13px 15px;
-      color: #fff;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--cream);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
     }
 
-    select option {
-      background: #1b1429;
-      color: #fff;
+    input[type="text"]::placeholder {
+      color: #8f8175;
     }
 
     input[type="text"]:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--accent-gold);
-      background: rgba(255, 255, 255, 0.09);
+    select:focus {
+      border-color: var(--accent);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 82px;
+    select option {
+      background: #1e1815;
+      color: var(--cream);
     }
 
-    .cheeky-hint {
-      display: none;
-      margin-top: 8px;
-      font-size: 0.83rem;
-      color: #ffd27d;
-      background: rgba(255, 184, 77, 0.1);
-      border-radius: 10px;
-      padding: 8px 12px;
+    .send-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
     }
 
-    .submit-btn {
-      width: 100%;
-      border: none;
-      border-radius: 16px;
-      padding: 15px 20px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 800;
-      color: #1a1025;
-      background: linear-gradient(135deg, #ffd27d 0%, #ff9f43 50%, #ff5e62 100%);
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(255, 94, 98, 0.35);
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .submit-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    /* Caja de correo directo visible */
-    .email-direct-box {
-      margin-top: 22px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 184, 77, 0.25);
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .email-direct-box p {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .email-address {
-      display: inline-block;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-      background: rgba(255, 184, 77, 0.1);
-      border: 1px dashed rgba(255, 184, 77, 0.4);
-      padding: 6px 14px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      word-break: break-all;
-      user-select: all;
-    }
-
-    .email-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .alt-btn {
-      flex: 1 1 130px;
+    .btn-send {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
+      gap: 7px;
+      border-radius: 14px;
+      padding: 14px 10px;
       font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 800;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .alt-btn:hover {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: var(--accent-gold);
-    }
-
-    .alt-btn.copied {
-      background: rgba(52, 211, 153, 0.18);
-      border-color: rgba(52, 211, 153, 0.5);
-      color: var(--success);
-    }
-
-    footer {
+      transition: transform 0.15s, border-color 0.2s;
       text-align: center;
-      margin-top: 22px;
-      font-size: 0.8rem;
-      color: rgba(189, 181, 201, 0.7);
     }
 
-    @media (max-width: 420px) {
-      .card {
-        padding: 26px 18px;
-      }
-      .info-bar {
+    .btn-send:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-sms {
+      color: #1a110c;
+      background: linear-gradient(135deg, #f6c48a 0%, #e07a47 100%);
+      border: none;
+    }
+
+    .btn-gmail {
+      color: var(--cream);
+      background: var(--surface);
+      border: 1px solid rgba(232, 164, 94, 0.45);
+    }
+
+    .btn-gmail:hover {
+      border-color: var(--accent);
+    }
+
+    .contact-hint {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .ok-banner {
+      display: none;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .ok-banner.show {
+      display: block;
+    }
+
+    .cal-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .cal-link:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 370px) {
+      .send-actions {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <canvas id="confetti-canvas"></canvas>
+  <canvas id="confetti"></canvas>
 
-  <main class="container">
-    <section class="card">
-      <!-- Mensaje que aparece automáticamente tras enviar el formulario -->
-      <div id="confirmed-banner" class="confirmed-banner" role="status">
-        🎉 ¡Fichado! Tu confirmación le acaba de llegar a Jesús. ¡Nos vemos el 26 en Alicante! 🥂🔥
+  <main class="card">
+    <!-- Ilustraciones de Bici y Café -->
+    <div class="art-banner" aria-hidden="true">
+      <div class="art-tile">
+        <svg viewBox="0 0 180 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="136" cy="24" r="15" fill="#e8a45e" fill-opacity="0.22" />
+          <circle cx="136" cy="24" r="8" fill="#e8a45e" fill-opacity="0.55" />
+          <line x1="14" y1="96" x2="166" y2="96" stroke="#e8a45e" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round" />
+          <circle cx="44" cy="72" r="22" stroke="#f7efe6" stroke-width="3.5" />
+          <circle cx="44" cy="72" r="17" stroke="#e8a45e" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4" />
+          <circle cx="44" cy="72" r="3" fill="#e8a45e" />
+          <circle cx="136" cy="72" r="22" stroke="#f7efe6" stroke-width="3.5" />
+          <circle cx="136" cy="72" r="17" stroke="#e8a45e" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4" />
+          <circle cx="136" cy="72" r="3" fill="#e8a45e" />
+          <path d="M44 72 L84 72 L122 39 L68 39 Z" stroke="#e8a45e" stroke-width="3.2" stroke-linejoin="round" />
+          <line x1="84" y1="72" x2="65" y2="28" stroke="#e8a45e" stroke-width="3.2" stroke-linecap="round" />
+          <line x1="120" y1="33" x2="136" y2="72" stroke="#d96b43" stroke-width="3.2" stroke-linecap="round" />
+          <line x1="56" y1="27" x2="75" y2="27" stroke="#f7efe6" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M120 33 L129 27 L137 27 C146 27 146 43 135 43" stroke="#f7efe6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="84" cy="72" r="6.5" fill="#1e1815" stroke="#f7efe6" stroke-width="2.2" />
+        </svg>
       </div>
 
-      <div class="hero">
-        <div class="badge">🚨 Alerta de cumple · 26 de diciembre · Alicante</div>
-        <h1>
-          Jesús cumple
-          <span class="gradient-text">29 años</span>
-        </h1>
-        <div class="veintitodos">edición «veintitodos» · último tren antes del 3</div>
-        <p class="intro">
-          Sí, es 26 de diciembre. Sí, vienes de ponerte fino a turrón y polvorones. Y no, eso <strong>no cuenta como excusa</strong>: es mi último año con un 2 delante antes de que me crujan las rodillas al levantarme del sofá. ¡Hay que celebrarlo como se merece!
-        </p>
+      <div class="art-tile">
+        <svg viewBox="0 0 120 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="steam" d="M42 36 C39 29 45 24 42 17" stroke="#e8a45e" stroke-width="2.4" stroke-linecap="round" />
+          <path class="steam steam-2" d="M56 34 C53 26 59 21 56 13" stroke="#f7efe6" stroke-width="2.4" stroke-linecap="round" />
+          <path class="steam steam-3" d="M70 36 C67 29 73 24 70 17" stroke="#e8a45e" stroke-width="2.4" stroke-linecap="round" />
+          <ellipse cx="56" cy="87" rx="34" ry="5" fill="#e8a45e" fill-opacity="0.22" />
+          <line x1="25" y1="87" x2="87" y2="87" stroke="#f7efe6" stroke-width="3" stroke-linecap="round" />
+          <path d="M81 51 C96 51 96 72 79 73" stroke="#f7efe6" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M29 45 H83 L78 76 C76 82 68 85 56 85 C44 85 36 82 34 76 L29 45 Z" fill="#d96b43" fill-opacity="0.25" stroke="#f7efe6" stroke-width="3.2" stroke-linejoin="round" />
+          <ellipse cx="56" cy="45" rx="26.5" ry="4.5" fill="#e8a45e" />
+          <ellipse cx="56" cy="65" rx="5.5" ry="7.5" transform="rotate(-22 56 65)" fill="#e8a45e" fill-opacity="0.85" />
+          <path d="M53.5 58.5 C56 63 56 67 58.5 71.5" stroke="#1e1815" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
       </div>
+    </div>
 
-      <!-- Aviso de confirmación cuanto antes -->
-      <div class="urgent-box">
-        <div class="urgent-icon">⚡</div>
-        <div>
-          <strong>Confirma cuanto antes (en serio)</strong>
-          <p>
-            Reservar mesa en Alicante en plena semana de Navidad es deporte de riesgo. <a href="#rsvp-section">Rellena el formulario de abajo ya</a> o te tocará comer de pie y pagar la primera ronda.
-          </p>
-        </div>
-      </div>
-
-      <!-- Cuenta atrás -->
-      <div class="countdown-caption">Tiempo que te queda para entrenar el hígado</div>
-      <div class="countdown" id="countdown" aria-label="Cuenta atrás para el cumpleaños">
-        <div class="time-box">
-          <span class="time-num" id="cd-days">--</span>
-          <span class="time-label">Días</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="cd-hours">--</span>
-          <span class="time-label">Horas</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="cd-mins">--</span>
-          <span class="time-label">Min</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="cd-secs">--</span>
-          <span class="time-label">Seg</span>
-        </div>
-      </div>
-
-      <!-- Resumen Fecha y Lugar -->
-      <div class="info-bar">
-        <div class="info-pill">
-          <span class="label">📅 Cuándo</span>
-          <strong>Sáb, 26 de diciembre</strong>
-        </div>
-        <div class="info-pill">
-          <span class="label">📍 Dónde</span>
-          <strong id="ubicacion-texto">Alicante</strong>
-        </div>
-      </div>
-
-      <!-- Hoja de ruta -->
-      <div class="section-title">La hoja de ruta (más o menos)</div>
-      <div class="plan-list">
-        <div class="plan-item">
-          <div class="plan-icon">🍽️</div>
-          <div class="plan-text">
-            <h3>Comida de campeonato</h3>
-            <p>Bajamos las sobras de Nochebuena a base de buena comida, bebida y una sobremesa que ya sabemos que se va a alargar.</p>
-          </div>
-        </div>
-        <div class="plan-item">
-          <div class="plan-icon">🍹</div>
-          <div class="plan-text">
-            <h3>Tardeo alicantino</h3>
-            <p>El clásico <em>«nos tomamos una tranquila y para casa»</em> que nunca ha salido bien en la historia de Alicante.</p>
-          </div>
-        </div>
-        <div class="plan-item">
-          <div class="plan-icon">🪩</div>
-          <div class="plan-text">
-            <h3>Y lo que surja...</h3>
-            <p>A partir de aquí no me responsabilizo. Si acabamos cantando temazos a pleno pulmón o cenando a horas indecentes, es parte del pack.</p>
-          </div>
-        </div>
-      </div>
-
-      <a
-        class="calendar-btn"
-        href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumple+29+(Veintitodos)+de+Jes%C3%BAs&dates=20261226T130000Z/20261226T225900Z&details=Comida,+tardeo+y+lo+que+surja+en+Alicante.+Prohibido+fallar.&location=Alicante"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        🗓️ Bloquear el día en Google Calendar
-      </a>
-
-      <div class="divider" id="rsvp-section"></div>
-
-      <!-- Confirmación de asistencia (POST estándar, mucho más fiable) -->
-      <div class="section-title">Confirma ya (no lo dejes para luego)</div>
-      <p class="rsvp-note">
-        Tardas 15 segundos y me salvas la vida para cerrar el sitio. ¡Dime si vienes cuanto antes!
+    <div class="hero">
+      <div class="tag">Sábado 26 de diciembre · Alicante</div>
+      <h1>Jesús · <span>29 (veintitodos)</span></h1>
+      <p class="tagline">
+        Último año con un 2 delante. Ese día cambiamos el culotte y el café por celebrar como toca. Sin excusas navideñas.
       </p>
+    </div>
 
-      <form
-        id="rsvp-form"
-        action="https://formsubmit.co/santillana1879@gmail.com"
-        method="POST"
-      >
-        <!-- Configuración de FormSubmit -->
-        <input type="hidden" name="_subject" id="hidden-subject" value="🎂 Confirmación Cumple 29 Jesús" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" id="hidden-next" value="https://n-santillana.github.io/cumple29/?confirmado=1" />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+    <div class="urgent">
+      ⚡ Confirma cuanto antes para cerrar reserva (o comes de pie)
+    </div>
 
-        <div class="field">
-          <label for="nombre">¿Quién eres? (añade acompañante si vienes en pack) *</label>
-          <input
-            type="text"
-            id="nombre"
-            name="Nombre"
-            placeholder="Ej. Marta / Carlos + 1 (sin acoplados sorpresa)"
-            required
-          />
-        </div>
+    <!-- Cuenta atrás -->
+    <div class="countdown" id="countdown" aria-label="Cuenta atrás">
+      <div class="cd-box"><span class="cd-num" id="d">--</span><span class="cd-lbl">Días</span></div>
+      <div class="cd-box"><span class="cd-num" id="h">--</span><span class="cd-lbl">Horas</span></div>
+      <div class="cd-box"><span class="cd-num" id="m">--</span><span class="cd-lbl">Min</span></div>
+      <div class="cd-box"><span class="cd-num" id="s">--</span><span class="cd-lbl">Seg</span></div>
+    </div>
 
-        <div class="field">
-          <label for="plan">¿Cuál es tu nivel de compromiso? *</label>
-          <select id="plan" name="Plan" required>
-            <option value="¡A todo! Comida + Tardeo + Lo que surja">🔥 ¡A todo! Comida + Tardeo + Lo que surja (modo leyenda)</option>
-            <option value="Directo al tardeo">🍹 Me uno al tardeo (entro fresco desde el banquillo)</option>
-            <option value="Solo comida">🍽️ Solo comida (prometo irme pronto... o eso digo ahora)</option>
-            <option value="No puedo asistir">😢 No puedo ir (me voy a arrepentir y lo sé)</option>
-          </select>
-          <div id="cheeky-hint" class="cheeky-hint">
-            ¿En serio te vas a perder los veintitodos? Piénsatelo dos veces, que el 30 ya está a la vuelta de la esquina 👀
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="mensaje">Alergias, intolerancias o comentarios (opcional)</label>
-          <textarea
-            id="mensaje"
-            name="Comentarios"
-            placeholder="Ej. Soy celíaco / Prometo comportarme / Cuenta conmigo para cerrar el último bar..."
-          ></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submit-btn">
-          ¡Cuenta conmigo! Confirmar ahora 🥂
-        </button>
-      </form>
-
-      <!-- Correo visible + accesos directos siempre funcionales -->
-      <div class="email-direct-box">
-        <p>¿Prefieres mandarme un correo directamente? Escríbeme a:</p>
-        <div class="email-address" id="email-text">santillana1879@gmail.com</div>
-        <div class="email-actions">
-          <button type="button" class="alt-btn" id="copy-email-btn">📋 Copiar correo</button>
-          <a class="alt-btn" id="gmail-link" href="#" target="_blank" rel="noopener noreferrer">📧 Abrir en Gmail</a>
-          <a class="alt-btn" id="mailto-link" href="#">✉️ App de correo</a>
-        </div>
+    <!-- El plan -->
+    <div class="plan-grid">
+      <div class="plan-chip">
+        <span class="ico">🍽️</span>
+        <strong>Comida</strong>
       </div>
-    </section>
+      <div class="plan-chip">
+        <span class="ico">🍹</span>
+        <strong>Tardeo</strong>
+      </div>
+      <div class="plan-chip">
+        <span class="ico">🪩</span>
+        <strong>Lo que surja</strong>
+      </div>
+    </div>
 
-    <footer>
-      Sin excusas · Sábado 26 de diciembre en Alicante · Cumple 29 de Jesús · santillana1879@gmail.com
-    </footer>
+    <div class="divider"></div>
+
+    <!-- Confirmación directa por SMS o Gmail -->
+    <div class="form-title">Confirma en 1 clic 👇</div>
+    <form id="rsvp-form" onsubmit="event.preventDefault();">
+      <input type="text" id="nombre" placeholder="Tu nombre (o +1 si vienes acompañado)" required />
+
+      <select id="plan">
+        <option value="¡A todo! Comida + Tardeo + Lo que surja">🔥 ¡A todo! (modo leyenda)</option>
+        <option value="Directo al tardeo">🍹 Directo al tardeo</option>
+        <option value="Solo comida">🍽️ Solo comida</option>
+        <option value="No puedo ir">😢 No puedo ir (me arrepentiré)</option>
+      </select>
+
+      <input type="text" id="nota" placeholder="Alergias o comentario (opcional)" />
+
+      <div class="send-actions">
+        <a class="btn-send btn-sms" id="sms-btn" href="#">💬 Enviar SMS</a>
+        <a class="btn-send btn-gmail" id="gmail-btn" href="#" target="_blank" rel="noopener noreferrer">📧 Abrir Gmail</a>
+      </div>
+    </form>
+
+    <div id="ok-banner" class="ok-banner" role="status">
+      🎉 ¡Casi listo! Pulsa enviar en el SMS o en Gmail para terminar 🥂
+    </div>
+
+    <div class="contact-hint">
+      SMS: 659 077 538 · santillana1879@gmail.com
+    </div>
+
+    <a
+      class="cal-link"
+      href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumple+29+(Veintitodos)+de+Jes%C3%BAs&dates=20261226T130000Z/20261226T225900Z&details=Comida,+tardeo+y+lo+que+surja+en+Alicante.&location=Alicante"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      🗓️ Guardar 26 dic en Google Calendar
+    </a>
   </main>
 
   <script>
-    const CONFIG = {
-      fechaInicioISO: "2026-12-26T14:00:00+01:00",
-      emailConfirmacion: "santillana1879@gmail.com",
-      ubicacion: "Alicante"
-    };
+    const EMAIL = "santillana1879@gmail.com";
+    const PHONE = "+34659077538";
+    const DESTINO = new Date("2026-12-26T14:00:00+01:00").getTime();
 
-    document.getElementById("ubicacion-texto").textContent = CONFIG.ubicacion;
-
-    // 1. Ajustar la URL de vuelta tras enviar el formulario
-    if (window.location.protocol.startsWith("http")) {
-      document.getElementById("hidden-next").value =
-        window.location.origin + window.location.pathname + "?confirmado=1";
-    }
-
-    // 2. Cuenta atrás en directo
-    function actualizarCuentaAtras() {
-      const destino = new Date(CONFIG.fechaInicioISO).getTime();
-      const ahora = Date.now();
-      const diff = destino - ahora;
-
+    // Cuenta atrás
+    function tick() {
+      const diff = DESTINO - Date.now();
       if (diff <= 0) {
         document.getElementById("countdown").innerHTML =
-          '<div class="time-box" style="grid-column: span 4; padding: 14px;"><span class="time-num" style="font-size:1.2rem;">🎉 ¡Se acabó la espera, hoy se lía en Alicante! 🥂</span></div>';
+          '<div class="cd-box" style="grid-column:span 4"><span class="cd-num" style="font-size:1.05rem">🎉 ¡Hoy se celebra en Alicante! 🥂</span></div>';
         return;
       }
+      document.getElementById("d").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("h").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("m").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("s").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 1000);
 
-      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const segs = Math.floor((diff / 1000) % 60);
+    // Actualizar enlaces de SMS y Gmail con los datos escritos
+    const nombreEl = document.getElementById("nombre");
+    const planEl = document.getElementById("plan");
+    const notaEl = document.getElementById("nota");
+    const smsBtn = document.getElementById("sms-btn");
+    const gmailBtn = document.getElementById("gmail-btn");
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 
-      document.getElementById("cd-days").textContent = String(dias).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(horas).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(segs).padStart(2, "0");
+    function syncLinks() {
+      const n = nombreEl.value.trim();
+      const p = planEl.value;
+      const c = notaEl.value.trim();
+
+      // Texto para SMS
+      const smsText =
+        `¡Hola Jesús! Confirmo para tu cumple 29 (26 dic, Alicante). ` +
+        `Soy ${n || "(tu nombre)"}, plan: ${p}` +
+        (c ? `. Nota: ${c}` : ".");
+      const smsSep = isIOS ? "?&" : "?";
+      smsBtn.href = `sms:${PHONE}${smsSep}body=${encodeURIComponent(smsText)}`;
+
+      // Texto para Gmail
+      const su = encodeURIComponent(`🎂 Confirmación Cumple 29 Jesús${n ? " - " + n : ""}`);
+      const bo = encodeURIComponent(
+        `¡Hola Jesús!\n\nConfirmo para el 26 de diciembre en Alicante:\n` +
+        `• Nombre: ${n || "(tu nombre)"}\n` +
+        `• Plan: ${p}\n` +
+        `• Nota/Alergias: ${c || "Ninguna"}\n\n¡Nos vemos!`
+      );
+      gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${su}&body=${bo}`;
     }
 
-    actualizarCuentaAtras();
-    setInterval(actualizarCuentaAtras, 1000);
+    nombreEl.addEventListener("input", syncLinks);
+    planEl.addEventListener("change", syncLinks);
+    notaEl.addEventListener("input", syncLinks);
+    syncLinks();
 
-    // 3. Actualizar asunto del formulario y enlaces de Gmail / correo en vivo
-    const nombreInput = document.getElementById("nombre");
-    const planSelect = document.getElementById("plan");
-    const mensajeInput = document.getElementById("mensaje");
-    const hiddenSubject = document.getElementById("hidden-subject");
-    const cheekyHint = document.getElementById("cheeky-hint");
-    const submitBtn = document.getElementById("submit-btn");
-    const gmailLink = document.getElementById("gmail-link");
-    const mailtoLink = document.getElementById("mailto-link");
-
-    function actualizarEnlacesYAsunto() {
-      const nombre = nombreInput.value.trim();
-      const plan = planSelect.value;
-      const mensaje = mensajeInput.value.trim() || "Ninguno";
-
-      hiddenSubject.value = nombre
-        ? `🎂 Cumple 29 Jesús: ${nombre} (${plan})`
-        : `🎂 Confirmación Cumple 29 Jesús (${plan})`;
-
-      const asunto = `🎂 Confirmación Cumple 29 Jesús${nombre ? " - " + nombre : ""}`;
-      const cuerpo =
-        `¡Hola Jesús!\n\nConfirmo para tus veintitodos (26 de diciembre en Alicante):\n\n` +
-        `• Nombre: ${nombre || "(pon tu nombre aquí)"}\n` +
-        `• Plan: ${plan}\n` +
-        `• Comentarios / Alergias: ${mensaje}\n\n` +
-        `¡Nos vemos!`;
-
-      const su = encodeURIComponent(asunto);
-      const bo = encodeURIComponent(cuerpo);
-
-      gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONFIG.emailConfirmacion}&su=${su}&body=${bo}`;
-      mailtoLink.href = `mailto:${CONFIG.emailConfirmacion}?subject=${su}&body=${bo}`;
+    // Validar que haya puesto su nombre antes de abrir SMS o Gmail y lanzar confeti
+    function handleConfirm(e) {
+      if (!nombreEl.value.trim()) {
+        e.preventDefault();
+        nombreEl.focus();
+        nombreEl.reportValidity();
+        return;
+      }
+      document.getElementById("ok-banner").classList.add("show");
+      launchConfetti();
     }
 
-    nombreInput.addEventListener("input", actualizarEnlacesYAsunto);
-    mensajeInput.addEventListener("input", actualizarEnlacesYAsunto);
-    planSelect.addEventListener("change", () => {
-      if (planSelect.value === "No puedo asistir") {
-        cheekyHint.style.display = "block";
-        submitBtn.textContent = "Enviar (con todo el dolor de mi corazón) 😢";
-      } else {
-        cheekyHint.style.display = "none";
-        submitBtn.textContent = "¡Cuenta conmigo! Confirmar ahora 🥂";
-      }
-      actualizarEnlacesYAsunto();
-    });
-    actualizarEnlacesYAsunto();
+    smsBtn.addEventListener("click", handleConfirm);
+    gmailBtn.addEventListener("click", handleConfirm);
 
-    // 4. Botón para copiar el correo al portapapeles
-    const copyBtn = document.getElementById("copy-email-btn");
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(CONFIG.emailConfirmacion);
-      } catch {
-        const temp = document.createElement("textarea");
-        temp.value = CONFIG.emailConfirmacion;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-      }
-      copyBtn.classList.add("copied");
-      copyBtn.textContent = "✅ ¡Correo copiado!";
-      setTimeout(() => {
-        copyBtn.classList.remove("copied");
-        copyBtn.textContent = "📋 Copiar correo";
-      }, 2200);
-    });
-
-    // 5. Efecto de confeti y mensaje de éxito al volver tras enviar
-    const canvas = document.getElementById("confetti-canvas");
-    const ctx = canvas.getContext("2d");
-    let particulas = [];
-
-    function ajustarCanvas() {
+    // Confeti
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", ajustarCanvas);
-    ajustarCanvas();
+      const colors = ["#e8a45e", "#d96b43", "#f7efe6", "#34d399"];
+      let pts = Array.from({ length: 75 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+        y: canvas.height * 0.5,
+        vx: (Math.random() - 0.5) * 10,
+        vy: -(Math.random() * 9 + 4),
+        s: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        a: 1
+      }));
 
-    function lanzarConfeti() {
-      const colores = ["#ffb84d", "#ff5e62", "#ffd27d", "#a855f7", "#34d399"];
-      for (let i = 0; i < 95; i++) {
-        particulas.push({
-          x: canvas.width / 2 + (Math.random() - 0.5) * 180,
-          y: canvas.height * 0.4,
-          vx: (Math.random() - 0.5) * 12,
-          vy: -(Math.random() * 10 + 5),
-          size: Math.random() * 7 + 4,
-          color: colores[Math.floor(Math.random() * colores.length)],
-          rot: Math.random() * Math.PI,
-          vrot: (Math.random() - 0.5) * 0.2,
-          alpha: 1
+      (function anim() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pts.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.25;
+          p.a -= 0.012;
+          ctx.globalAlpha = Math.max(p.a, 0);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.s, p.s * 0.6);
         });
-      }
-      if (particulas.length <= 95) animarConfeti();
-    }
-
-    function animarConfeti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particulas.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.24;
-        p.rot += p.vrot;
-        p.alpha -= 0.008;
-
-        ctx.save();
-        ctx.globalAlpha = Math.max(p.alpha, 0);
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-        ctx.restore();
-      });
-      particulas = particulas.filter((p) => p.alpha > 0 && p.y < canvas.height + 20);
-      if (particulas.length > 0) requestAnimationFrame(animarConfeti);
-    }
-
-    // Mostrar confirmación y confeti si viene redirigido de FormSubmit
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("confirmado") === "1") {
-      document.getElementById("confirmed-banner").classList.add("show");
-      lanzarConfeti();
-      window.history.replaceState({}, document.title, window.location.pathname);
+        pts = pts.filter(p => p.a > 0);
+        if (pts.length) requestAnimationFrame(anim);
+      })();
     }
   </script>
 </body>
