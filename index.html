@@ -7,19 +7,16 @@
   <title>Jesús cumple 2X (veintitodos) · Sáb 26 Dic · Alicante</title>
   <meta name="description" content="Comida, tardeo y lo que surja. Avísame cuanto antes si te vienes." />
 
-  <!-- Vista previa al compartir el enlace -->
   <meta property="og:title" content="🎉 Jesús cumple 2X (veintitodos) · Sáb 26 Dic · Alicante" />
   <meta property="og:description" content="Comida, tardeo y lo que surja. Entra y avísame cuanto antes si te vienes." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:url" content="https://TU-DOMINIO/" /> <!-- CAMBIA -->
-  <meta property="og:image" content="https://TU-DOMINIO/preview.jpg" /> <!-- CAMBIA: 1200x630, <300 KB -->
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image" content="https://TU-DOMINIO/preview.jpg" /> <!-- CAMBIA: 1200x630 -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -31,7 +28,6 @@
       --coral: #ff5e62;
       --text: #f8f5fc;
       --muted: #bfb6cc;
-      --ok: #34d399;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,13 +40,11 @@
       min-height: 100dvh;
       display: flex;
       justify-content: center;
-      padding: max(26px, env(safe-area-inset-top)) max(15px, env(safe-area-inset-right))
-               max(48px, env(safe-area-inset-bottom)) max(15px, env(safe-area-inset-left));
+      padding: max(26px, env(safe-area-inset-top)) 15px max(48px, env(safe-area-inset-bottom));
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Fondo fijo que también funciona en iPhone */
     body::before {
       content: "";
       position: fixed;
@@ -73,19 +67,18 @@
 
     .card {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       background: var(--card);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 28px 22px;
+      padding: 26px 20px;
       box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
       align-self: flex-start;
     }
 
-    /* Cabecera */
-    .hero { text-align: center; margin-bottom: 22px; }
+    .hero { text-align: center; }
 
     .badge {
       display: inline-block;
@@ -98,62 +91,35 @@
       border: 1px solid rgba(255, 184, 77, 0.35);
       border-radius: 999px;
       padding: 5px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: clamp(2rem, 9vw, 2.7rem);
+      font-size: clamp(2rem, 9vw, 2.6rem);
       line-height: 1.05;
-      letter-spacing: -0.02em;
     }
 
-    h1 .accent {
+    .accent {
       background: linear-gradient(90deg, var(--coral), var(--gold));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .subtitle { color: var(--muted); margin-top: 10px; font-size: 1rem; }
+    .subtitle { color: var(--muted); margin-top: 8px; }
 
-    /* Cuenta atrás */
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 22px 0;
-    }
-
-    .countdown div {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 4px;
-      text-align: center;
-    }
-
-    .countdown strong {
-      display: block;
-      font-family: 'Syne', sans-serif;
-      font-size: 1.5rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .countdown span {
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .countdown-done {
-      text-align: center;
-      font-weight: 700;
-      color: var(--gold);
-      margin: 22px 0;
-    }
+    /* Ilustración */
+    .art { display: block; width: 100%; max-width: 320px; height: auto; margin: 18px auto 20px; }
+    .tire { fill: none; stroke: var(--text); stroke-width: 5; }
+    .frame { fill: none; stroke: url(#grad); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; stroke: var(--text); stroke-width: 6; stroke-linecap: round; }
+    .hub { fill: var(--gold); }
+    .cup { fill: var(--gold); }
+    .handle { fill: none; stroke: var(--gold); stroke-width: 7; stroke-linecap: round; }
+    .saucer { fill: rgba(248, 245, 252, 0.85); }
+    .steam { fill: none; stroke: rgba(248, 245, 252, 0.6); stroke-width: 3; stroke-linecap: round; }
 
     /* Detalles */
     .details { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; }
@@ -161,7 +127,6 @@
     .details li {
       display: flex;
       gap: 12px;
-      align-items: flex-start;
       background: var(--surface);
       border-radius: 14px;
       padding: 12px 14px;
@@ -173,20 +138,14 @@
     .details a { color: var(--gold); text-decoration: none; font-weight: 600; }
 
     /* Confirmación */
-    .rsvp h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.25rem;
-      margin-bottom: 4px;
-    }
-
-    .rsvp > p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.25rem; margin-bottom: 12px; }
 
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
 
     input[type="text"] {
       width: 100%;
       font: inherit;
-      font-size: 16px; /* evita el zoom automático en iPhone */
+      font-size: 16px;
       color: var(--text);
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border);
@@ -199,8 +158,7 @@
     input[type="text"]:focus { border-color: var(--gold); }
     input::placeholder { color: #8d84a0; }
 
-    /* Elegir: voy / no voy */
-    .choice {
+    .options {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -208,34 +166,32 @@
     }
 
     .opt {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
       font: inherit;
-      font-weight: 700;
-      font-size: 0.95rem;
       color: var(--text);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 8px;
+      border-radius: 16px;
+      padding: 12px;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .opt:active { transform: scale(0.97); }
+    .opt b { font-size: 0.95rem; }
+    .opt span { font-size: 0.78rem; color: var(--muted); line-height: 1.3; }
 
     .opt.active {
-      background: rgba(255, 184, 77, 0.16);
       border-color: var(--gold);
       box-shadow: 0 0 0 1px var(--gold) inset;
+      background: rgba(255, 184, 77, 0.16);
     }
 
-    .buttons { display: grid; gap: 10px; margin-top: 4px; }
+    .buttons { display: grid; gap: 10px; }
 
     .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
       width: 100%;
       font: inherit;
       font-weight: 700;
@@ -244,17 +200,14 @@
       border-radius: 14px;
       padding: 14px;
       cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       color: #1a0f05;
       background: linear-gradient(90deg, var(--coral), var(--gold));
-      box-shadow: 0 8px 24px rgba(255, 94, 98, 0.3);
     }
 
     .btn-secondary {
@@ -271,22 +224,12 @@
       text-align: center;
     }
 
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-
-    .btn-small { font-size: 0.85rem; padding: 11px 8px; }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 22px;
-    }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 20px; }
 
     :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
       #confetti { display: none; }
-      .btn, .opt { transition: none; }
     }
   </style>
 </head>
@@ -297,20 +240,41 @@
     <header class="hero">
       <span class="badge">🎂 Estás invitad@</span>
       <h1>Jesús cumple <span class="accent">2X</span></h1>
-      <p class="subtitle">(veintitodos) · Comida, tardeo y lo que surja</p>
+      <p class="subtitle">(veintitodos) · Edad exacta: secreto de Estado</p>
     </header>
 
-    <div id="countdown" class="countdown" aria-live="polite">
-      <div><strong id="cd-d">0</strong><span>días</span></div>
-      <div><strong id="cd-h">0</strong><span>horas</span></div>
-      <div><strong id="cd-m">0</strong><span>min</span></div>
-      <div><strong id="cd-s">0</strong><span>seg</span></div>
-    </div>
+    <!-- Bici y café -->
+    <svg class="art" viewBox="20 20 300 135" role="img" aria-label="Una bici y un café">
+      <defs>
+        <linearGradient id="grad" x1="0" x2="1">
+          <stop offset="0" stop-color="#ff5e62" />
+          <stop offset="1" stop-color="#ffb84d" />
+        </linearGradient>
+      </defs>
+      <!-- Bici -->
+      <circle class="tire" cx="62" cy="112" r="34" />
+      <circle class="tire" cx="192" cy="112" r="34" />
+      <circle class="hub" cx="62" cy="112" r="4" />
+      <circle class="hub" cx="192" cy="112" r="4" />
+      <polyline class="frame" points="62,112 118,112 104,64 62,112" />
+      <polyline class="frame" points="104,64 172,60 118,112" />
+      <line class="frame" x1="172" y1="60" x2="192" y2="112" />
+      <line class="frame" x1="104" y1="64" x2="100" y2="50" />
+      <line class="frame" x1="172" y1="60" x2="168" y2="44" />
+      <path class="line" d="M88 48 h24" />
+      <path class="line" d="M158 42 h16 q8 0 8 8" />
+      <!-- Café -->
+      <path class="steam" d="M254 60 q-6 -8 0 -16 q6 -8 0 -16" />
+      <path class="steam" d="M268 60 q-6 -8 0 -16 q6 -8 0 -16" />
+      <ellipse class="saucer" cx="266" cy="146" rx="40" ry="6" />
+      <path class="handle" d="M292 88 q18 0 16 18 q-2 16 -20 14" />
+      <path class="cup" d="M238 72 h56 l-6 62 q-1 8 -9 8 h-26 q-8 0 -9 -8 z" />
+    </svg>
 
     <ul class="details">
       <li>
         <span class="icon">📅</span>
-        <div><b>Sábado 26 de diciembre</b><small>Desde las 14:00 hasta que el cuerpo aguante</small></div> <!-- CAMBIA hora -->
+        <div><b>Sábado 26 de diciembre</b><small>Desde las 14:00</small></div> <!-- CAMBIA hora -->
       </li>
       <li>
         <span class="icon">📍</span>
@@ -321,106 +285,86 @@
       </li>
       <li>
         <span class="icon">🍻</span>
-        <div><b>El plan</b><small>Comida, tardeo y, si se lía, noche</small></div>
+        <div><b>El plan</b><small>Comida, tardeo y lo que surja</small></div>
       </li>
     </ul>
 
-    <section class="rsvp">
-      <h2>¿Te vienes?</h2>
-      <p>Elige y mándamelo por correo o por SMS.</p>
+    <section>
+      <h2>¿A qué te apuntas?</h2>
 
       <label for="name">Tu nombre</label>
       <input type="text" id="name" placeholder="Ej: Laura" autocomplete="given-name" />
 
-      <div class="choice" role="radiogroup" aria-label="¿Vienes al cumple?">
-        <button type="button" class="opt active" data-going="1" role="radio" aria-checked="true">🎉 Me apunto</button>
-        <button type="button" class="opt" data-going="0" role="radio" aria-checked="false">😢 No puedo</button>
+      <div class="options" role="radiogroup" aria-label="¿A qué te apuntas?">
+        <button type="button" class="opt" data-plan="todo" role="radio" aria-checked="false">
+          <b>🚀 A todo</b><span>Comida, tardeo y lo que surja</span>
+        </button>
+        <button type="button" class="opt" data-plan="comida" role="radio" aria-checked="false">
+          <b>🍽️ Solo comida</b><span>Vengo, como y me voy</span>
+        </button>
+        <button type="button" class="opt" data-plan="tardeo" role="radio" aria-checked="false">
+          <b>🍻 Solo tardeo</b><span>Llego para las cañas</span>
+        </button>
+        <button type="button" class="opt" data-plan="no" role="radio" aria-checked="false">
+          <b>😢 No puedo</b><span>Me lo pierdo (y lo sé)</span>
+        </button>
       </div>
 
       <label for="note">Algo más (opcional)</label>
-      <input type="text" id="note" placeholder="Ej: voy con mi pareja / llego a la tarde" />
+      <input type="text" id="note" placeholder="Ej: voy con mi pareja" />
 
       <div class="buttons">
         <button type="button" class="btn btn-primary" id="mail">✉️ Enviar por Gmail</button>
         <button type="button" class="btn btn-secondary" id="sms">💬 Enviar por SMS</button>
       </div>
       <p class="hint" id="hint" aria-live="polite"></p>
-
-      <div class="row">
-        <a class="btn btn-secondary btn-small" id="gcal" target="_blank" rel="noopener">📆 Google Calendar</a>
-        <button type="button" class="btn btn-secondary btn-small" id="ics">🍏 Otro calendario</button>
-      </div>
     </section>
 
     <footer>Nos vemos el 26 🥳</footer>
   </main>
 
   <script>
-    // ===== CONFIGURACIÓN =====
     const EMAIL = ["santillana1879", "gmail.com"].join("@");
     const PHONE = "+34" + "659" + "077" + "538";
-    const START = new Date("2026-12-26T14:00:00+01:00");  // CAMBIA si la hora es otra
-    const END   = new Date("2026-12-27T02:00:00+01:00");
-    const TITLE = "Cumple de Jesús 🎉";
-    const PLACE = "Alicante";
+
+    const PLANS = {
+      todo:   { msg: "¡Me apunto a todo: comida, tardeo y lo que surja! 🚀", subject: "Voy a todo 🚀" },
+      comida: { msg: "Me apunto a la comida 🍽️", subject: "Voy a la comida 🍽️" },
+      tardeo: { msg: "Me apunto al tardeo 🍻", subject: "Voy al tardeo 🍻" },
+      no:     { msg: "Esta vez no puedo ir 😢 ¡Pásalo genial!", subject: "No puedo ir 😢" }
+    };
 
     const $ = (id) => document.getElementById(id);
-
-    // ===== Dispositivo =====
     const ua = navigator.userAgent;
-    const isIOS = /iPad|iPhone|iPod/.test(ua) ||
-                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const isAndroid = /Android/i.test(ua);
-    const isMobile = isIOS || isAndroid;
 
-    // ===== Cuenta atrás =====
-    const countdown = $("countdown");
-    function tick() {
-      const diff = START - new Date();
-      if (diff <= 0) {
-        countdown.className = "countdown-done";
-        countdown.textContent = new Date() < END ? "¡Es hoy! 🥳 ¿Dónde estás?" : "¡Gracias por venir! 💛";
-        return false;
-      }
-      $("cd-d").textContent = Math.floor(diff / 864e5);
-      $("cd-h").textContent = Math.floor(diff / 36e5) % 24;
-      $("cd-m").textContent = Math.floor(diff / 6e4) % 60;
-      $("cd-s").textContent = Math.floor(diff / 1e3) % 60;
-      return true;
-    }
-    if (tick()) {
-      const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 1000);
-    }
-
-    // ===== Elegir voy / no voy =====
-    let going = true;
+    // Elegir opción
+    let plan = null;
     const opts = document.querySelectorAll(".opt");
     opts.forEach((btn) => btn.addEventListener("click", () => {
-      going = btn.dataset.going === "1";
+      plan = btn.dataset.plan;
       opts.forEach((o) => {
-        const on = o === btn;
-        o.classList.toggle("active", on);
-        o.setAttribute("aria-checked", on);
+        o.classList.toggle("active", o === btn);
+        o.setAttribute("aria-checked", o === btn);
       });
-      if (going) launchConfetti(70);
+      hint("");
+      if (plan !== "no") launchConfetti(90);
     }));
-
-    // ===== Mensaje =====
-    function buildMessage() {
-      const name = $("name").value.trim();
-      const note = $("note").value.trim();
-      const hi = name ? `¡Hola Jesús! Soy ${name}.` : "¡Hola Jesús!";
-      const main = going
-        ? "Me apunto a tu cumple el sábado 26 🎉"
-        : "Esta vez no puedo ir a tu cumple, ¡pásalo genial! 🥂";
-      const subject = (going ? "Voy a tu cumple 🎉" : "No puedo ir a tu cumple") + (name ? ` · ${name}` : "");
-      const body = `${hi} ${main}` + (note ? `\n\n${note}` : "");
-      return { subject, body };
-    }
 
     function hint(text) { $("hint").textContent = text; }
 
-    // Intenta abrir una app; si no se abre, usa la alternativa
+    function buildMessage() {
+      const name = $("name").value.trim();
+      const note = $("note").value.trim();
+      const p = PLANS[plan];
+      const hi = name ? `¡Hola Jesús! Soy ${name}.` : "¡Hola Jesús!";
+      return {
+        subject: p.subject + (name ? ` · ${name}` : ""),
+        body: `${hi} ${p.msg}` + (note ? `\n\n${note}` : "")
+      };
+    }
+
     function openWithFallback(appUrl, fallbackUrl) {
       let left = false;
       const onHide = () => { if (document.hidden) left = true; };
@@ -432,76 +376,38 @@
       }, 1600);
     }
 
-    // ===== Enviar por Gmail =====
+    // Gmail
     $("mail").addEventListener("click", () => {
+      if (!plan) return hint("Primero elige una opción 😉");
       const { subject, body } = buildMessage();
       const s = encodeURIComponent(subject);
       const b = encodeURIComponent(body);
       const mailto = `mailto:${EMAIL}?subject=${s}&body=${b}`;
-
-      if (going) launchConfetti(120);
       hint("Abriendo el correo…");
-
       if (isIOS) {
-        // App de Gmail en iPhone; si no la tiene, abre Mail
         openWithFallback(`googlegmail://co?to=${encodeURIComponent(EMAIL)}&subject=${s}&body=${b}`, mailto);
       } else if (isAndroid) {
-        // En Android, Gmail suele ser la app de correo por defecto
         window.location.href = mailto;
       } else {
-        // Ordenador: Gmail web
         window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${s}&body=${b}`, "_blank", "noopener");
       }
     });
 
-    // ===== Enviar por SMS =====
+    // SMS
     $("sms").addEventListener("click", () => {
-      const { body } = buildMessage();
-      if (!isMobile) {
-        hint("El SMS se envía desde el móvil: abre esta página en tu teléfono o escríbeme al 659 077 538.");
-        return;
+      if (!plan) return hint("Primero elige una opción 😉");
+      if (!isIOS && !isAndroid) {
+        return hint("El SMS se envía desde el móvil, o escríbeme al 659 077 538.");
       }
-      if (going) launchConfetti(120);
+      const { body } = buildMessage();
       hint("Abriendo mensajes…");
-      const sep = isIOS ? "&" : "?";
-      window.location.href = `sms:${PHONE}${sep}body=${encodeURIComponent(body)}`;
+      window.location.href = `sms:${PHONE}${isIOS ? "&" : "?"}body=${encodeURIComponent(body)}`;
     });
 
-    // ===== Calendario =====
-    const toUTC = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-
-    $("gcal").href =
-      "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-      `&text=${encodeURIComponent(TITLE)}` +
-      `&dates=${toUTC(START)}/${toUTC(END)}` +
-      `&location=${encodeURIComponent(PLACE)}` +
-      `&details=${encodeURIComponent("Comida, tardeo y lo que surja.")}`;
-
-    $("ics").addEventListener("click", () => {
-      const ics = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//cumple-jesus//ES",
-        "BEGIN:VEVENT",
-        "UID:cumple-jesus-2026@invitacion",
-        `DTSTAMP:${toUTC(new Date())}`,
-        `DTSTART:${toUTC(START)}`,
-        `DTEND:${toUTC(END)}`,
-        `SUMMARY:${TITLE}`,
-        `LOCATION:${PLACE}`,
-        "DESCRIPTION:Comida\\, tardeo y lo que surja.",
-        "END:VEVENT", "END:VCALENDAR"
-      ].join("\r\n");
-      const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-      const a = Object.assign(document.createElement("a"), { href: url, download: "cumple-jesus.ics" });
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
-
-    // ===== Confeti =====
+    // Confeti
     const canvas = $("confetti");
     const ctx = canvas.getContext("2d");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const colors = ["#ff5e62", "#ffb84d", "#a855f7", "#34d399", "#f8f5fc"];
     let pieces = [];
     let running = false;
@@ -515,12 +421,12 @@
     addEventListener("resize", resize);
     resize();
 
-    function launchConfetti(count = 120) {
+    function launchConfetti(count) {
       if (reduceMotion) return;
       for (let i = 0; i < count; i++) {
         pieces.push({
           x: Math.random() * innerWidth,
-          y: -20 - Math.random() * innerHeight * 0.5,
+          y: -20 - Math.random() * innerHeight * 0.4,
           w: 6 + Math.random() * 6,
           h: 8 + Math.random() * 8,
           vy: 2 + Math.random() * 3,
@@ -537,9 +443,7 @@
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       pieces = pieces.filter((p) => p.y < innerHeight + 30);
       for (const p of pieces) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vr;
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
@@ -548,10 +452,10 @@
         ctx.restore();
       }
       if (pieces.length) requestAnimationFrame(draw);
-      else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+      else running = false;
     }
 
-    addEventListener("load", () => launchConfetti(100));
+    addEventListener("load", () => launchConfetti(80));
   </script>
 </body>
 </html>
