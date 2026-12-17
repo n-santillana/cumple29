@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cumple 29 (Veintitodos) de Jesús · 26 Dic · Alicante</title>
+
+  <!-- Vista previa al compartir el enlace por WhatsApp o redes -->
+  <meta property="og:title" content="🎂 Cumple 29 (Veintitodos) de Jesús · 26 de diciembre" />
+  <meta property="og:description" content="Alicante · Comida, tardeo y lo que surja. ¡Entra y confirma si te apuntas!" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #0f0b16;
+      --card-bg: rgba(25, 19, 38, 0.78);
+      --card-border: rgba(255, 196, 112, 0.22);
+      --accent-gold: #ffb84d;
+      --accent-coral: #ff5e62;
+      --text-main: #f8f5fc;
+      --text-muted: #bdb5c9;
+      --input-bg: rgba(255, 255, 255, 0.06);
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 94, 98, 0.25), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(255, 184, 77, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.18), transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 56px;
+      line-height: 1.55;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      z-index: 10;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 34px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 184, 77, 0.14);
+      border: 1px solid rgba(255, 184, 77, 0.38);
+      color: var(--accent-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.1rem, 7vw, 2.9rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffd27d 0%, #ff7b54 55%, #ff4d79 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .veintitodos {
+      display: inline-block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffe3b3;
+      background: linear-gradient(90deg, rgba(255, 94, 98, 0.25), rgba(255, 184, 77, 0.25));
+      border: 1px dashed rgba(255, 184, 77, 0.45);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-top: 6px;
+      margin-bottom: 16px;
+    }
+
+    .intro {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* Cuenta atrás */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 26px 0;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .time-num {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Info principal */
+    .info-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .info-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .info-pill span.label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .info-pill strong {
+      font-size: 0.96rem;
+      color: #fff;
+    }
+
+    /* El Plan */
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .plan-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .plan-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      background: rgba(255, 184, 77, 0.12);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .plan-text h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .plan-text p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .calendar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      margin-bottom: 30px;
+    }
+
+    .calendar-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      transform: translateY(-1px);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 184, 77, 0.3), transparent);
+      margin: 26px 0;
+    }
+
+    /* Formulario RSVP */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #ece7f5;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 13px 15px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    select option {
+      background: #1b1429;
+      color: #fff;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent-gold);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #1a1025;
+      background: linear-gradient(135deg, #ffd27d 0%, #ff9f43 50%, #ff5e62 100%);
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 94, 98, 0.35);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .mailto-fallback {
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .mailto-fallback a {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .mailto-fallback a:hover {
+      color: var(--accent-gold);
+    }
+
+    .status-msg {
+      display: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--success);
+    }
+
+    .status-msg.warn {
+      display: block;
+      background: rgba(255, 184, 77, 0.14);
+      border: 1px solid rgba(255, 184, 77, 0.4);
+      color: #ffd58a;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.8rem;
+      color: rgba(189, 181, 201, 0.65);
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 26px 18px;
+      }
+      .info-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="container">
+    <section class="card">
+      <div class="hero">
+        <div class="badge">🎉 Sábado 26 de diciembre · Alicante</div>
+        <h1>
+          Jesús cumple
+          <span class="gradient-text">29 años</span>
+        </h1>
+        <div class="veintitodos">oficialmente «veintitodos»</div>
+        <p class="intro">
+          Último escalón de la década y hay que despedirlo por todo lo alto en Alicante. Ven con hambre, sed y cero prisa.
+        </p>
+      </div>
+
+      <!-- Cuenta atrás -->
+      <div class="countdown" id="countdown" aria-label="Cuenta atrás para el cumpleaños">
+        <div class="time-box">
+          <span class="time-num" id="cd-days">--</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-hours">--</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-mins">--</span>
+          <span class="time-label">Min</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="cd-secs">--</span>
+          <span class="time-label">Seg</span>
+        </div>
+      </div>
+
+      <!-- Resumen Fecha y Lugar -->
+      <div class="info-bar">
+        <div class="info-pill">
+          <span class="label">📅 Cuándo</span>
+          <strong>Sáb, 26 de diciembre</strong>
+        </div>
+        <div class="info-pill">
+          <span class="label">📍 Dónde</span>
+          <strong id="ubicacion-texto">Alicante</strong>
+        </div>
+      </div>
+
+      <!-- Hoja de ruta -->
+      <div class="section-title">El Plan</div>
+      <div class="plan-list">
+        <div class="plan-item">
+          <div class="plan-icon">🍽️</div>
+          <div class="plan-text">
+            <h3>Comida</h3>
+            <p>Arrancamos cogiendo fuerzas en buena mesa para cuadrar el día.</p>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-icon">🍹</div>
+          <div class="plan-text">
+            <h3>Tardeo alicantino</h3>
+            <p>Copas, música, risas y el mejor ambiente por Alicante.</p>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-icon">✨</div>
+          <div class="plan-text">
+            <h3>Y lo que surja...</h3>
+            <p>Sabemos cómo empezamos, pero el cierre queda abierto.</p>
+          </div>
+        </div>
+      </div>
+
+      <a
+        class="calendar-btn"
+        href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumple+29+(Veintitodos)+de+Jes%C3%BAs&dates=20261226T130000Z/20261226T225900Z&details=Comida,+tardeo+y+lo+que+surja+en+Alicante.&location=Alicante"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        🗓️ Guardar en Google Calendar
+      </a>
+
+      <div class="divider"></div>
+
+      <!-- Confirmación de asistencia -->
+      <div class="section-title">Confirma tu asistencia</div>
+      <form id="rsvp-form">
+        <div class="field">
+          <label for="nombre">Tu nombre (y acompañante si vienes con alguien) *</label>
+          <input
+            type="text"
+            id="nombre"
+            name="Nombre"
+            placeholder="Ej. Marta / Carlos + 1"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="plan">¿A qué te apuntas? *</label>
+          <select id="plan" name="Plan" required>
+            <option value="Comida + Tardeo + Lo que surja">¡A todo! Comida + Tardeo + Lo que surja</option>
+            <option value="Directo al tardeo">Me uno directo en el tardeo</option>
+            <option value="Solo comida">Solo puedo ir a la comida</option>
+            <option value="No puedo asistir">Esta vez no voy a poder ir 😢</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mensaje">Alergias, intolerancias o algún comentario (opcional)</label>
+          <textarea
+            id="mensaje"
+            name="Comentarios"
+            placeholder="Ej. Soy celíaco / Cuenta conmigo para liar la tarde..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          Confirmar asistencia 🥂
+        </button>
+
+        <div class="mailto-fallback">
+          <a id="mailto-link" href="#">¿Prefieres confirmar desde tu app de correo? Pulsa aquí</a>
+        </div>
+
+        <div id="status-msg" class="status-msg" role="status"></div>
+      </form>
+    </section>
+
+    <footer>
+      Nos vemos el 26 de diciembre en Alicante · Cumple de Jesús
+    </footer>
+  </main>
+
+  <script>
+    // ==========================================
+    // CONFIGURACIÓN RÁPIDA (puedes editarla si quieres)
+    // ==========================================
+    const CONFIG = {
+      // Fecha y hora orientativa de inicio (14:00 hora peninsular)
+      fechaInicioISO: "2026-12-26T14:00:00+01:00",
+      emailConfirmacion: "santillana1879@gmail.com",
+      ubicacion: "Alicante"
+    };
+
+    document.getElementById("ubicacion-texto").textContent = CONFIG.ubicacion;
+
+    // 1. Cuenta atrás en directo
+    function actualizarCuentaAtras() {
+      const destino = new Date(CONFIG.fechaInicioISO).getTime();
+      const ahora = Date.now();
+      const diff = destino - ahora;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          '<div class="time-box" style="grid-column: span 4; padding: 14px;"><span class="time-num" style="font-size:1.25rem;">🎉 ¡Hoy se celebra en Alicante! 🥂</span></div>';
+        return;
+      }
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const segs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(dias).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(horas).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(segs).padStart(2, "0");
+    }
+
+    actualizarCuentaAtras();
+    setInterval(actualizarCuentaAtras, 1000);
+
+    // 2. Generador de enlace mailto de respaldo
+    function construirMailto() {
+      const nombre = document.getElementById("nombre").value.trim() || "(Sin nombre)";
+      const plan = document.getElementById("plan").value;
+      const mensaje = document.getElementById("mensaje").value.trim() || "Ninguno";
+
+      const asunto = encodeURIComponent(`🎂 Confirmación Cumple 29 Jesús - ${nombre}`);
+      const cuerpo = encodeURIComponent(
+        `¡Hola Jesús!\n\nConfirmo para tu cumple 29 (veintitodos) del 26 de diciembre en Alicante:\n\n` +
+        `• Nombre: ${nombre}\n` +
+        `• Plan: ${plan}\n` +
+        `• Comentarios / Alergias: ${mensaje}\n\n` +
+        `¡Nos vemos!`
+      );
+      return `mailto:${CONFIG.emailConfirmacion}?subject=${asunto}&body=${cuerpo}`;
+    }
+
+    document.getElementById("mailto-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      window.location.href = construirMailto();
+    });
+
+    // 3. Envío del formulario directo al correo mediante FormSubmit AJAX
+    const form = document.getElementById("rsvp-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusMsg = document.getElementById("status-msg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const plan = document.getElementById("plan").value;
+      const mensaje = document.getElementById("mensaje").value.trim();
+
+      if (window.location.protocol === "file:") {
+        statusMsg.className = "status-msg warn";
+        statusMsg.textContent =
+          "Estás abriendo el archivo en local. Súbelo a GitHub Pages para el envío automático, o se abrirá tu app de correo ahora.";
+        window.location.href = construirMailto();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando confirmación...";
+      statusMsg.className = "status-msg";
+
+      try {
+        const respuesta = await fetch(`https://formsubmit.co/ajax/${CONFIG.emailConfirmacion}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            Nombre: nombre,
+            Plan: plan,
+            Comentarios_o_Alergias: mensaje || "Ninguno",
+            _subject: `🎂 Cumple 29 Jesús: ${nombre} (${plan})`,
+            _template: "table",
+            _captcha: "false"
+          })
+        });
+
+        const data = await respuesta.json();
+
+        if (respuesta.ok && (data.success === "true" || data.success === true)) {
+          statusMsg.className = "status-msg ok";
+          statusMsg.textContent = "¡Confirmación enviada a Jesús! Nos vemos el 26 de diciembre en Alicante 🥂";
+          form.reset();
+          lanzarConfeti();
+        } else {
+          throw new Error("Respuesta no confirmada");
+        }
+      } catch (err) {
+        statusMsg.className = "status-msg warn";
+        statusMsg.innerHTML =
+          "Abriendo tu aplicación de correo para completar el envío directamente a Jesús...";
+        setTimeout(() => {
+          window.location.href = construirMailto();
+        }, 900);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirmar asistencia 🥂";
+      }
+    });
+
+    // 4. Efecto ligero de confeti
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particulas = [];
+
+    function ajustarCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", ajustarCanvas);
+    ajustarCanvas();
+
+    function lanzarConfeti() {
+      const colores = ["#ffb84d", "#ff5e62", "#ffd27d", "#a855f7", "#34d399"];
+      for (let i = 0; i < 85; i++) {
+        particulas.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 180,
+          y: canvas.height * 0.55,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -(Math.random() * 10 + 5),
+          size: Math.random() * 7 + 4,
+          color: colores[Math.floor(Math.random() * colores.length)],
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.2,
+          alpha: 1
+        });
+      }
+      if (particulas.length <= 85) animarConfeti();
+    }
+
+    function animarConfeti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particulas.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.24;
+        p.rot += p.vrot;
+        p.alpha -= 0.008;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(p.alpha, 0);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      particulas = particulas.filter((p) => p.alpha > 0 && p.y < canvas.height + 20);
+      if (particulas.length > 0) requestAnimationFrame(animarConfeti);
+    }
+  </script>
+</body>
+</html>
