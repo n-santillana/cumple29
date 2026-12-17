@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cumple 29 (Veintitodos) de Jesús · 26 Dic · Alicante</title>
+  <title>🚨 Cumple 29 (Veintitodos) de Jesús · 26 Dic · Alicante</title>
 
-  <!-- Vista previa al compartir el enlace por WhatsApp o redes -->
-  <meta property="og:title" content="🎂 Cumple 29 (Veintitodos) de Jesús · 26 de diciembre" />
-  <meta property="og:description" content="Alicante · Comida, tardeo y lo que surja. ¡Entra y confirma si te apuntas!" />
+  <!-- Vista previa al compartir el enlace por WhatsApp -->
+  <meta property="og:title" content="🚨 Cumple 29 (Veintitodos) de Jesús · 26 Dic · Alicante" />
+  <meta property="og:description" content="Comida, tardeo y lo que surja. Entra y confirma CUANTO ANTES (antes de que nos quedemos sin mesa en Navidad)." />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,12 +17,12 @@
   <style>
     :root {
       --bg-dark: #0f0b16;
-      --card-bg: rgba(25, 19, 38, 0.78);
-      --card-border: rgba(255, 196, 112, 0.22);
+      --card-bg: rgba(25, 19, 38, 0.82);
+      --card-border: rgba(255, 196, 112, 0.24);
       --accent-gold: #ffb84d;
       --accent-coral: #ff5e62;
       --text-main: #f8f5fc;
-      --text-muted: #bdb5c9;
+      --text-muted: #c2b9cf;
       --input-bg: rgba(255, 255, 255, 0.06);
       --success: #34d399;
     }
@@ -37,9 +37,9 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-dark);
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(255, 94, 98, 0.25), transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(255, 184, 77, 0.22), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.18), transparent 50%);
+        radial-gradient(circle at 15% 15%, rgba(255, 94, 98, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(255, 184, 77, 0.24), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.2), transparent 50%);
       background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
@@ -74,16 +74,34 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
+    /* Banner de confirmación exitosa tras volver de FormSubmit */
+    .confirmed-banner {
+      display: none;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .confirmed-banner.show {
+      display: block;
+    }
+
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 184, 77, 0.14);
-      border: 1px solid rgba(255, 184, 77, 0.38);
-      color: var(--accent-gold);
+      background: rgba(255, 94, 98, 0.16);
+      border: 1px solid rgba(255, 94, 98, 0.45);
+      color: #ff9a9e;
       font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-weight: 800;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       padding: 7px 14px;
       border-radius: 999px;
@@ -92,7 +110,7 @@
 
     .hero {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     h1 {
@@ -112,12 +130,12 @@
 
     .veintitodos {
       display: inline-block;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: #ffe3b3;
       background: linear-gradient(90deg, rgba(255, 94, 98, 0.25), rgba(255, 184, 77, 0.25));
-      border: 1px dashed rgba(255, 184, 77, 0.45);
-      padding: 4px 14px;
+      border: 1px dashed rgba(255, 184, 77, 0.5);
+      padding: 5px 15px;
       border-radius: 999px;
       margin-top: 6px;
       margin-bottom: 16px;
@@ -125,17 +143,66 @@
 
     .intro {
       color: var(--text-muted);
-      font-size: 0.98rem;
-      max-width: 440px;
+      font-size: 0.96rem;
+      max-width: 450px;
       margin: 0 auto;
     }
 
+    /* Aviso urgente de confirmación */
+    .urgent-box {
+      background: linear-gradient(135deg, rgba(255, 94, 98, 0.18), rgba(255, 184, 77, 0.16));
+      border: 1px solid rgba(255, 184, 77, 0.55);
+      border-radius: 18px;
+      padding: 15px 17px;
+      margin: 22px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .urgent-icon {
+      font-size: 1.45rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .urgent-box strong {
+      display: block;
+      color: #ffd27d;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .urgent-box p {
+      font-size: 0.87rem;
+      color: #f3edf9;
+    }
+
+    .urgent-box a {
+      color: #ffd27d;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     /* Cuenta atrás */
+    .countdown-caption {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin: 26px 0;
+      margin-bottom: 24px;
     }
 
     .time-box {
@@ -258,7 +325,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       transition: background 0.2s, transform 0.15s;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .calendar-btn:hover {
@@ -268,11 +335,18 @@
 
     .divider {
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 184, 77, 0.3), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 184, 77, 0.35), transparent);
       margin: 26px 0;
     }
 
     /* Formulario RSVP */
+    .rsvp-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: -8px;
+      margin-bottom: 18px;
+    }
+
     form {
       display: flex;
       flex-direction: column;
@@ -319,6 +393,16 @@
       min-height: 82px;
     }
 
+    .cheeky-hint {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.83rem;
+      color: #ffd27d;
+      background: rgba(255, 184, 77, 0.1);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
     .submit-btn {
       width: 100%;
       border: none;
@@ -338,58 +422,78 @@
       transform: translateY(-2px);
     }
 
-    .submit-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-      transform: none;
-    }
-
-    .mailto-fallback {
-      text-align: center;
-      margin-top: 6px;
-    }
-
-    .mailto-fallback a {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-    }
-
-    .mailto-fallback a:hover {
-      color: var(--accent-gold);
-    }
-
-    .status-msg {
-      display: none;
-      border-radius: 16px;
+    /* Caja de correo directo visible */
+    .email-direct-box {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 184, 77, 0.25);
+      border-radius: 18px;
       padding: 16px;
-      font-size: 0.92rem;
-      font-weight: 600;
       text-align: center;
-      margin-top: 8px;
     }
 
-    .status-msg.ok {
-      display: block;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.4);
+    .email-direct-box p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .email-address {
+      display: inline-block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(255, 184, 77, 0.1);
+      border: 1px dashed rgba(255, 184, 77, 0.4);
+      padding: 6px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      word-break: break-all;
+      user-select: all;
+    }
+
+    .email-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .alt-btn {
+      flex: 1 1 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .alt-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: var(--accent-gold);
+    }
+
+    .alt-btn.copied {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.5);
       color: var(--success);
-    }
-
-    .status-msg.warn {
-      display: block;
-      background: rgba(255, 184, 77, 0.14);
-      border: 1px solid rgba(255, 184, 77, 0.4);
-      color: #ffd58a;
     }
 
     footer {
       text-align: center;
       margin-top: 22px;
       font-size: 0.8rem;
-      color: rgba(189, 181, 201, 0.65);
+      color: rgba(189, 181, 201, 0.7);
     }
 
     @media (max-width: 420px) {
@@ -407,19 +511,36 @@
 
   <main class="container">
     <section class="card">
+      <!-- Mensaje que aparece automáticamente tras enviar el formulario -->
+      <div id="confirmed-banner" class="confirmed-banner" role="status">
+        🎉 ¡Fichado! Tu confirmación le acaba de llegar a Jesús. ¡Nos vemos el 26 en Alicante! 🥂🔥
+      </div>
+
       <div class="hero">
-        <div class="badge">🎉 Sábado 26 de diciembre · Alicante</div>
+        <div class="badge">🚨 Alerta de cumple · 26 de diciembre · Alicante</div>
         <h1>
           Jesús cumple
           <span class="gradient-text">29 años</span>
         </h1>
-        <div class="veintitodos">oficialmente «veintitodos»</div>
+        <div class="veintitodos">edición «veintitodos» · último tren antes del 3</div>
         <p class="intro">
-          Último escalón de la década y hay que despedirlo por todo lo alto en Alicante. Ven con hambre, sed y cero prisa.
+          Sí, es 26 de diciembre. Sí, vienes de ponerte fino a turrón y polvorones. Y no, eso <strong>no cuenta como excusa</strong>: es mi último año con un 2 delante antes de que me crujan las rodillas al levantarme del sofá. ¡Hay que celebrarlo como se merece!
         </p>
       </div>
 
+      <!-- Aviso de confirmación cuanto antes -->
+      <div class="urgent-box">
+        <div class="urgent-icon">⚡</div>
+        <div>
+          <strong>Confirma cuanto antes (en serio)</strong>
+          <p>
+            Reservar mesa en Alicante en plena semana de Navidad es deporte de riesgo. <a href="#rsvp-section">Rellena el formulario de abajo ya</a> o te tocará comer de pie y pagar la primera ronda.
+          </p>
+        </div>
+      </div>
+
       <!-- Cuenta atrás -->
+      <div class="countdown-caption">Tiempo que te queda para entrenar el hígado</div>
       <div class="countdown" id="countdown" aria-label="Cuenta atrás para el cumpleaños">
         <div class="time-box">
           <span class="time-num" id="cd-days">--</span>
@@ -452,98 +573,116 @@
       </div>
 
       <!-- Hoja de ruta -->
-      <div class="section-title">El Plan</div>
+      <div class="section-title">La hoja de ruta (más o menos)</div>
       <div class="plan-list">
         <div class="plan-item">
           <div class="plan-icon">🍽️</div>
           <div class="plan-text">
-            <h3>Comida</h3>
-            <p>Arrancamos cogiendo fuerzas en buena mesa para cuadrar el día.</p>
+            <h3>Comida de campeonato</h3>
+            <p>Bajamos las sobras de Nochebuena a base de buena comida, bebida y una sobremesa que ya sabemos que se va a alargar.</p>
           </div>
         </div>
         <div class="plan-item">
           <div class="plan-icon">🍹</div>
           <div class="plan-text">
             <h3>Tardeo alicantino</h3>
-            <p>Copas, música, risas y el mejor ambiente por Alicante.</p>
+            <p>El clásico <em>«nos tomamos una tranquila y para casa»</em> que nunca ha salido bien en la historia de Alicante.</p>
           </div>
         </div>
         <div class="plan-item">
-          <div class="plan-icon">✨</div>
+          <div class="plan-icon">🪩</div>
           <div class="plan-text">
             <h3>Y lo que surja...</h3>
-            <p>Sabemos cómo empezamos, pero el cierre queda abierto.</p>
+            <p>A partir de aquí no me responsabilizo. Si acabamos cantando temazos a pleno pulmón o cenando a horas indecentes, es parte del pack.</p>
           </div>
         </div>
       </div>
 
       <a
         class="calendar-btn"
-        href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumple+29+(Veintitodos)+de+Jes%C3%BAs&dates=20261226T130000Z/20261226T225900Z&details=Comida,+tardeo+y+lo+que+surja+en+Alicante.&location=Alicante"
+        href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumple+29+(Veintitodos)+de+Jes%C3%BAs&dates=20261226T130000Z/20261226T225900Z&details=Comida,+tardeo+y+lo+que+surja+en+Alicante.+Prohibido+fallar.&location=Alicante"
         target="_blank"
         rel="noopener noreferrer"
       >
-        🗓️ Guardar en Google Calendar
+        🗓️ Bloquear el día en Google Calendar
       </a>
 
-      <div class="divider"></div>
+      <div class="divider" id="rsvp-section"></div>
 
-      <!-- Confirmación de asistencia -->
-      <div class="section-title">Confirma tu asistencia</div>
-      <form id="rsvp-form">
+      <!-- Confirmación de asistencia (POST estándar, mucho más fiable) -->
+      <div class="section-title">Confirma ya (no lo dejes para luego)</div>
+      <p class="rsvp-note">
+        Tardas 15 segundos y me salvas la vida para cerrar el sitio. ¡Dime si vienes cuanto antes!
+      </p>
+
+      <form
+        id="rsvp-form"
+        action="https://formsubmit.co/santillana1879@gmail.com"
+        method="POST"
+      >
+        <!-- Configuración de FormSubmit -->
+        <input type="hidden" name="_subject" id="hidden-subject" value="🎂 Confirmación Cumple 29 Jesús" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" id="hidden-next" value="https://n-santillana.github.io/cumple29/?confirmado=1" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
         <div class="field">
-          <label for="nombre">Tu nombre (y acompañante si vienes con alguien) *</label>
+          <label for="nombre">¿Quién eres? (añade acompañante si vienes en pack) *</label>
           <input
             type="text"
             id="nombre"
             name="Nombre"
-            placeholder="Ej. Marta / Carlos + 1"
+            placeholder="Ej. Marta / Carlos + 1 (sin acoplados sorpresa)"
             required
           />
         </div>
 
         <div class="field">
-          <label for="plan">¿A qué te apuntas? *</label>
+          <label for="plan">¿Cuál es tu nivel de compromiso? *</label>
           <select id="plan" name="Plan" required>
-            <option value="Comida + Tardeo + Lo que surja">¡A todo! Comida + Tardeo + Lo que surja</option>
-            <option value="Directo al tardeo">Me uno directo en el tardeo</option>
-            <option value="Solo comida">Solo puedo ir a la comida</option>
-            <option value="No puedo asistir">Esta vez no voy a poder ir 😢</option>
+            <option value="¡A todo! Comida + Tardeo + Lo que surja">🔥 ¡A todo! Comida + Tardeo + Lo que surja (modo leyenda)</option>
+            <option value="Directo al tardeo">🍹 Me uno al tardeo (entro fresco desde el banquillo)</option>
+            <option value="Solo comida">🍽️ Solo comida (prometo irme pronto... o eso digo ahora)</option>
+            <option value="No puedo asistir">😢 No puedo ir (me voy a arrepentir y lo sé)</option>
           </select>
+          <div id="cheeky-hint" class="cheeky-hint">
+            ¿En serio te vas a perder los veintitodos? Piénsatelo dos veces, que el 30 ya está a la vuelta de la esquina 👀
+          </div>
         </div>
 
         <div class="field">
-          <label for="mensaje">Alergias, intolerancias o algún comentario (opcional)</label>
+          <label for="mensaje">Alergias, intolerancias o comentarios (opcional)</label>
           <textarea
             id="mensaje"
             name="Comentarios"
-            placeholder="Ej. Soy celíaco / Cuenta conmigo para liar la tarde..."
+            placeholder="Ej. Soy celíaco / Prometo comportarme / Cuenta conmigo para cerrar el último bar..."
           ></textarea>
         </div>
 
         <button type="submit" class="submit-btn" id="submit-btn">
-          Confirmar asistencia 🥂
+          ¡Cuenta conmigo! Confirmar ahora 🥂
         </button>
-
-        <div class="mailto-fallback">
-          <a id="mailto-link" href="#">¿Prefieres confirmar desde tu app de correo? Pulsa aquí</a>
-        </div>
-
-        <div id="status-msg" class="status-msg" role="status"></div>
       </form>
+
+      <!-- Correo visible + accesos directos siempre funcionales -->
+      <div class="email-direct-box">
+        <p>¿Prefieres mandarme un correo directamente? Escríbeme a:</p>
+        <div class="email-address" id="email-text">santillana1879@gmail.com</div>
+        <div class="email-actions">
+          <button type="button" class="alt-btn" id="copy-email-btn">📋 Copiar correo</button>
+          <a class="alt-btn" id="gmail-link" href="#" target="_blank" rel="noopener noreferrer">📧 Abrir en Gmail</a>
+          <a class="alt-btn" id="mailto-link" href="#">✉️ App de correo</a>
+        </div>
+      </div>
     </section>
 
     <footer>
-      Nos vemos el 26 de diciembre en Alicante · Cumple de Jesús
+      Sin excusas · Sábado 26 de diciembre en Alicante · Cumple 29 de Jesús · santillana1879@gmail.com
     </footer>
   </main>
 
   <script>
-    // ==========================================
-    // CONFIGURACIÓN RÁPIDA (puedes editarla si quieres)
-    // ==========================================
     const CONFIG = {
-      // Fecha y hora orientativa de inicio (14:00 hora peninsular)
       fechaInicioISO: "2026-12-26T14:00:00+01:00",
       emailConfirmacion: "santillana1879@gmail.com",
       ubicacion: "Alicante"
@@ -551,7 +690,13 @@
 
     document.getElementById("ubicacion-texto").textContent = CONFIG.ubicacion;
 
-    // 1. Cuenta atrás en directo
+    // 1. Ajustar la URL de vuelta tras enviar el formulario
+    if (window.location.protocol.startsWith("http")) {
+      document.getElementById("hidden-next").value =
+        window.location.origin + window.location.pathname + "?confirmado=1";
+    }
+
+    // 2. Cuenta atrás en directo
     function actualizarCuentaAtras() {
       const destino = new Date(CONFIG.fechaInicioISO).getTime();
       const ahora = Date.now();
@@ -559,7 +704,7 @@
 
       if (diff <= 0) {
         document.getElementById("countdown").innerHTML =
-          '<div class="time-box" style="grid-column: span 4; padding: 14px;"><span class="time-num" style="font-size:1.25rem;">🎉 ¡Hoy se celebra en Alicante! 🥂</span></div>';
+          '<div class="time-box" style="grid-column: span 4; padding: 14px;"><span class="time-num" style="font-size:1.2rem;">🎉 ¡Se acabó la espera, hoy se lía en Alicante! 🥂</span></div>';
         return;
       }
 
@@ -577,93 +722,76 @@
     actualizarCuentaAtras();
     setInterval(actualizarCuentaAtras, 1000);
 
-    // 2. Generador de enlace mailto de respaldo
-    function construirMailto() {
-      const nombre = document.getElementById("nombre").value.trim() || "(Sin nombre)";
-      const plan = document.getElementById("plan").value;
-      const mensaje = document.getElementById("mensaje").value.trim() || "Ninguno";
+    // 3. Actualizar asunto del formulario y enlaces de Gmail / correo en vivo
+    const nombreInput = document.getElementById("nombre");
+    const planSelect = document.getElementById("plan");
+    const mensajeInput = document.getElementById("mensaje");
+    const hiddenSubject = document.getElementById("hidden-subject");
+    const cheekyHint = document.getElementById("cheeky-hint");
+    const submitBtn = document.getElementById("submit-btn");
+    const gmailLink = document.getElementById("gmail-link");
+    const mailtoLink = document.getElementById("mailto-link");
 
-      const asunto = encodeURIComponent(`🎂 Confirmación Cumple 29 Jesús - ${nombre}`);
-      const cuerpo = encodeURIComponent(
-        `¡Hola Jesús!\n\nConfirmo para tu cumple 29 (veintitodos) del 26 de diciembre en Alicante:\n\n` +
-        `• Nombre: ${nombre}\n` +
+    function actualizarEnlacesYAsunto() {
+      const nombre = nombreInput.value.trim();
+      const plan = planSelect.value;
+      const mensaje = mensajeInput.value.trim() || "Ninguno";
+
+      hiddenSubject.value = nombre
+        ? `🎂 Cumple 29 Jesús: ${nombre} (${plan})`
+        : `🎂 Confirmación Cumple 29 Jesús (${plan})`;
+
+      const asunto = `🎂 Confirmación Cumple 29 Jesús${nombre ? " - " + nombre : ""}`;
+      const cuerpo =
+        `¡Hola Jesús!\n\nConfirmo para tus veintitodos (26 de diciembre en Alicante):\n\n` +
+        `• Nombre: ${nombre || "(pon tu nombre aquí)"}\n` +
         `• Plan: ${plan}\n` +
         `• Comentarios / Alergias: ${mensaje}\n\n` +
-        `¡Nos vemos!`
-      );
-      return `mailto:${CONFIG.emailConfirmacion}?subject=${asunto}&body=${cuerpo}`;
+        `¡Nos vemos!`;
+
+      const su = encodeURIComponent(asunto);
+      const bo = encodeURIComponent(cuerpo);
+
+      gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONFIG.emailConfirmacion}&su=${su}&body=${bo}`;
+      mailtoLink.href = `mailto:${CONFIG.emailConfirmacion}?subject=${su}&body=${bo}`;
     }
 
-    document.getElementById("mailto-link").addEventListener("click", (e) => {
-      e.preventDefault();
-      window.location.href = construirMailto();
-    });
-
-    // 3. Envío del formulario directo al correo mediante FormSubmit AJAX
-    const form = document.getElementById("rsvp-form");
-    const submitBtn = document.getElementById("submit-btn");
-    const statusMsg = document.getElementById("status-msg");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      const nombre = document.getElementById("nombre").value.trim();
-      const plan = document.getElementById("plan").value;
-      const mensaje = document.getElementById("mensaje").value.trim();
-
-      if (window.location.protocol === "file:") {
-        statusMsg.className = "status-msg warn";
-        statusMsg.textContent =
-          "Estás abriendo el archivo en local. Súbelo a GitHub Pages para el envío automático, o se abrirá tu app de correo ahora.";
-        window.location.href = construirMailto();
-        return;
+    nombreInput.addEventListener("input", actualizarEnlacesYAsunto);
+    mensajeInput.addEventListener("input", actualizarEnlacesYAsunto);
+    planSelect.addEventListener("change", () => {
+      if (planSelect.value === "No puedo asistir") {
+        cheekyHint.style.display = "block";
+        submitBtn.textContent = "Enviar (con todo el dolor de mi corazón) 😢";
+      } else {
+        cheekyHint.style.display = "none";
+        submitBtn.textContent = "¡Cuenta conmigo! Confirmar ahora 🥂";
       }
+      actualizarEnlacesYAsunto();
+    });
+    actualizarEnlacesYAsunto();
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Enviando confirmación...";
-      statusMsg.className = "status-msg";
-
+    // 4. Botón para copiar el correo al portapapeles
+    const copyBtn = document.getElementById("copy-email-btn");
+    copyBtn.addEventListener("click", async () => {
       try {
-        const respuesta = await fetch(`https://formsubmit.co/ajax/${CONFIG.emailConfirmacion}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            Nombre: nombre,
-            Plan: plan,
-            Comentarios_o_Alergias: mensaje || "Ninguno",
-            _subject: `🎂 Cumple 29 Jesús: ${nombre} (${plan})`,
-            _template: "table",
-            _captcha: "false"
-          })
-        });
-
-        const data = await respuesta.json();
-
-        if (respuesta.ok && (data.success === "true" || data.success === true)) {
-          statusMsg.className = "status-msg ok";
-          statusMsg.textContent = "¡Confirmación enviada a Jesús! Nos vemos el 26 de diciembre en Alicante 🥂";
-          form.reset();
-          lanzarConfeti();
-        } else {
-          throw new Error("Respuesta no confirmada");
-        }
-      } catch (err) {
-        statusMsg.className = "status-msg warn";
-        statusMsg.innerHTML =
-          "Abriendo tu aplicación de correo para completar el envío directamente a Jesús...";
-        setTimeout(() => {
-          window.location.href = construirMailto();
-        }, 900);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Confirmar asistencia 🥂";
+        await navigator.clipboard.writeText(CONFIG.emailConfirmacion);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = CONFIG.emailConfirmacion;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
       }
+      copyBtn.classList.add("copied");
+      copyBtn.textContent = "✅ ¡Correo copiado!";
+      setTimeout(() => {
+        copyBtn.classList.remove("copied");
+        copyBtn.textContent = "📋 Copiar correo";
+      }, 2200);
     });
 
-    // 4. Efecto ligero de confeti
+    // 5. Efecto de confeti y mensaje de éxito al volver tras enviar
     const canvas = document.getElementById("confetti-canvas");
     const ctx = canvas.getContext("2d");
     let particulas = [];
@@ -677,11 +805,11 @@
 
     function lanzarConfeti() {
       const colores = ["#ffb84d", "#ff5e62", "#ffd27d", "#a855f7", "#34d399"];
-      for (let i = 0; i < 85; i++) {
+      for (let i = 0; i < 95; i++) {
         particulas.push({
           x: canvas.width / 2 + (Math.random() - 0.5) * 180,
-          y: canvas.height * 0.55,
-          vx: (Math.random() - 0.5) * 11,
+          y: canvas.height * 0.4,
+          vx: (Math.random() - 0.5) * 12,
           vy: -(Math.random() * 10 + 5),
           size: Math.random() * 7 + 4,
           color: colores[Math.floor(Math.random() * colores.length)],
@@ -690,7 +818,7 @@
           alpha: 1
         });
       }
-      if (particulas.length <= 85) animarConfeti();
+      if (particulas.length <= 95) animarConfeti();
     }
 
     function animarConfeti() {
@@ -712,6 +840,14 @@
       });
       particulas = particulas.filter((p) => p.alpha > 0 && p.y < canvas.height + 20);
       if (particulas.length > 0) requestAnimationFrame(animarConfeti);
+    }
+
+    // Mostrar confirmación y confeti si viene redirigido de FormSubmit
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("confirmado") === "1") {
+      document.getElementById("confirmed-banner").classList.add("show");
+      lanzarConfeti();
+      window.history.replaceState({}, document.title, window.location.pathname);
     }
   </script>
 </body>
