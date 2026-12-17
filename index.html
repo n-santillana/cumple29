@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cumple 29 de Jesús · 26 Dic · Alicante</title>
+  <title>Cumple 29 (Veintitodos) de Jesús · 26 Dic · Alicante</title>
 
   <!-- Vista previa al compartir por WhatsApp -->
-  <meta property="og:title" content="🚲☕ Cumple 29 (veintitodos) de Jesús · 26 Dic" />
-  <meta property="og:description" content="Alicante · Comida, tardeo y lo que surja. ¡Confirma cuanto antes!" />
+  <meta property="og:title" content="🎉 Cumple 29 (veintitodos) de Jesús · 26 Dic · Alicante" />
+  <meta property="og:description" content="Comida, tardeo y lo que surja. ¡Entra y confirma cuanto antes!" />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #14100e;
-      --card: #1e1815;
-      --surface: #28201c;
-      --border: rgba(236, 185, 130, 0.2);
-      --accent: #e8a45e;
-      --accent-2: #d96b43;
-      --cream: #f7efe6;
-      --muted: #b5a699;
+      --bg: #0f0b17;
+      --card: rgba(25, 19, 39, 0.84);
+      --surface: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 190, 110, 0.22);
+      --gold: #ffb84d;
+      --coral: #ff5e62;
+      --text: #f8f5fc;
+      --muted: #bfb6cc;
       --ok: #34d399;
     }
 
@@ -37,13 +37,15 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 20% 10%, rgba(232, 164, 94, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(217, 107, 67, 0.14), transparent 45%);
-      color: var(--cream);
+        radial-gradient(circle at 15% 12%, rgba(255, 94, 98, 0.25), transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(255, 184, 77, 0.2), transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(168, 85, 247, 0.18), transparent 50%);
+      background-attachment: fixed;
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 24px 14px 44px;
+      padding: 26px 15px 48px;
       line-height: 1.5;
     }
 
@@ -58,140 +60,128 @@
 
     .card {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 24px 22px 26px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      padding: 28px 22px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
       align-self: flex-start;
-    }
-
-    /* Banner ilustrado de bici y café */
-    .art-banner {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .art-tile {
-      background: linear-gradient(145deg, #2b211c 0%, #201814 100%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 10px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .art-tile svg {
-      width: 100%;
-      max-height: 92px;
-      display: block;
-    }
-
-    .steam {
-      animation: rise 2.8s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    .steam-2 {
-      animation-delay: 0.6s;
-    }
-
-    .steam-3 {
-      animation-delay: 1.2s;
-    }
-
-    @keyframes rise {
-      0%, 100% {
-        opacity: 0.35;
-        transform: translateY(2px);
-      }
-      50% {
-        opacity: 0.95;
-        transform: translateY(-3px);
-      }
     }
 
     /* Cabecera */
     .hero {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .tag {
+    .badge {
       display: inline-block;
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
-      background: rgba(232, 164, 94, 0.12);
-      border: 1px solid rgba(232, 164, 94, 0.35);
-      padding: 5px 12px;
+      color: var(--gold);
+      background: rgba(255, 184, 77, 0.13);
+      border: 1px solid rgba(255, 184, 77, 0.35);
+      padding: 6px 13px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     h1 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(1.9rem, 7vw, 2.45rem);
+      font-size: clamp(2rem, 7vw, 2.6rem);
       line-height: 1.08;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     h1 span {
-      background: linear-gradient(135deg, #f6c48a 0%, #e07a47 100%);
+      background: linear-gradient(135deg, #ffd27d 0%, #ff7b54 55%, #ff4d79 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .tagline {
+    .sub-pill {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffe3b3;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(255, 184, 77, 0.45);
+      padding: 3px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .intro {
       color: var(--muted);
       font-size: 0.93rem;
-      max-width: 390px;
+      max-width: 420px;
       margin: 0 auto;
     }
 
-    /* Aviso corto urgente */
-    .urgent {
-      background: rgba(217, 107, 67, 0.14);
-      border: 1px solid rgba(232, 164, 94, 0.45);
-      border-radius: 14px;
-      padding: 11px 14px;
-      text-align: center;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #fbd7ae;
-      margin: 16px 0;
+    /* Dos imágenes visuales (Bici y Café) */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      margin: 20px 0;
     }
 
-    /* Cuenta atrás compacta */
+    .img-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      height: 118px;
+      position: relative;
+      background: #181326;
+    }
+
+    .img-frame svg,
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .steam {
+      animation: floatSteam 2.8s ease-in-out infinite;
+    }
+    .steam-2 {
+      animation-delay: 0.9s;
+    }
+
+    @keyframes floatSteam {
+      0%, 100% { opacity: 0.3; transform: translateY(2px); }
+      50% { opacity: 0.85; transform: translateY(-3px); }
+    }
+
+    /* Cuenta atrás */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .cd-box {
       background: var(--surface);
-      border-radius: 12px;
-      padding: 9px 4px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 10px 4px;
       text-align: center;
     }
 
     .cd-num {
       display: block;
       font-family: 'Syne', sans-serif;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--gold);
       line-height: 1.1;
     }
 
@@ -200,84 +190,151 @@
       text-transform: uppercase;
       color: var(--muted);
       letter-spacing: 0.05em;
+      margin-top: 2px;
     }
 
-    /* Plan resumido en 3 fichas */
-    .plan-grid {
+    /* Cuándo y Dónde */
+    .meta-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 20px;
     }
 
-    .plan-chip {
+    .meta-pill {
       background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 14px;
-      padding: 12px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
       text-align: center;
     }
 
-    .plan-chip .ico {
-      font-size: 1.35rem;
-      display: block;
-      margin-bottom: 4px;
+    /* El Plan */
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      margin-bottom: 10px;
     }
 
-    .plan-chip strong {
-      font-size: 0.84rem;
+    .plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .plan-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 15px;
+      padding: 11px 14px;
+    }
+
+    .plan-ico {
+      font-size: 1.35rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 184, 77, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .plan-body strong {
       display: block;
-      color: var(--cream);
+      font-size: 0.93rem;
+      margin-bottom: 1px;
+    }
+
+    .plan-body span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .cal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .cal-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
     }
 
     .divider {
       height: 1px;
-      background: var(--border);
-      margin: 20px 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 184, 77, 0.32), transparent);
+      margin: 22px 0 18px;
     }
 
-    /* Confirmación en 1 clic */
-    .form-title {
-      font-size: 0.84rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 12px;
+    /* Aviso urgente + Formulario */
+    .urgent {
+      background: linear-gradient(135deg, rgba(255, 94, 98, 0.16), rgba(255, 184, 77, 0.14));
+      border: 1px solid rgba(255, 184, 77, 0.45);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      color: #ffe4b8;
+      margin-bottom: 14px;
       text-align: center;
+    }
+
+    .urgent strong {
+      color: var(--gold);
     }
 
     form {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     input[type="text"],
     select {
       width: 100%;
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 12px;
       padding: 12px 14px;
-      color: var(--cream);
+      color: #fff;
       font-family: inherit;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       outline: none;
     }
 
     input[type="text"]::placeholder {
-      color: #8f8175;
+      color: #968ca6;
     }
 
     input[type="text"]:focus,
     select:focus {
-      border-color: var(--accent);
+      border-color: var(--gold);
     }
 
     select option {
-      background: #1e1815;
-      color: var(--cream);
+      background: #191327;
+      color: #fff;
     }
 
     .send-actions {
@@ -293,9 +350,9 @@
       justify-content: center;
       gap: 7px;
       border-radius: 14px;
-      padding: 14px 10px;
+      padding: 13px 10px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-weight: 800;
       text-decoration: none;
       cursor: pointer;
@@ -308,27 +365,19 @@
     }
 
     .btn-sms {
-      color: #1a110c;
-      background: linear-gradient(135deg, #f6c48a 0%, #e07a47 100%);
-      border: none;
+      color: #1a1025;
+      background: linear-gradient(135deg, #ffd27d 0%, #ff9f43 50%, #ff5e62 100%);
+      box-shadow: 0 8px 20px rgba(255, 94, 98, 0.28);
     }
 
     .btn-gmail {
-      color: var(--cream);
-      background: var(--surface);
-      border: 1px solid rgba(232, 164, 94, 0.45);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 184, 77, 0.42);
     }
 
     .btn-gmail:hover {
-      border-color: var(--accent);
-    }
-
-    .contact-hint {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      word-break: break-word;
+      border-color: var(--gold);
     }
 
     .ok-banner {
@@ -336,10 +385,10 @@
       background: rgba(52, 211, 153, 0.14);
       border: 1px solid rgba(52, 211, 153, 0.45);
       color: #6ee7b7;
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 13px;
+      padding: 11px 13px;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       margin-top: 12px;
     }
@@ -348,21 +397,29 @@
       display: block;
     }
 
-    .cal-link {
-      display: block;
+    .contact-hint {
+      margin-top: 12px;
       text-align: center;
-      margin-top: 16px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .contact-hint a {
       color: var(--muted);
       text-decoration: underline;
-      text-underline-offset: 3px;
+      text-underline-offset: 2px;
     }
 
-    .cal-link:hover {
-      color: var(--accent);
+    .contact-hint a:hover {
+      color: var(--gold);
     }
 
-    @media (max-width: 370px) {
+    @media (max-width: 390px) {
+      .card {
+        padding: 24px 17px;
+      }
+      .meta-row,
       .send-actions {
         grid-template-columns: 1fr;
       }
@@ -373,54 +430,77 @@
   <canvas id="confetti"></canvas>
 
   <main class="card">
-    <!-- Ilustraciones de Bici y Café -->
-    <div class="art-banner" aria-hidden="true">
-      <div class="art-tile">
-        <svg viewBox="0 0 180 106" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="136" cy="24" r="15" fill="#e8a45e" fill-opacity="0.22" />
-          <circle cx="136" cy="24" r="8" fill="#e8a45e" fill-opacity="0.55" />
-          <line x1="14" y1="96" x2="166" y2="96" stroke="#e8a45e" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round" />
-          <circle cx="44" cy="72" r="22" stroke="#f7efe6" stroke-width="3.5" />
-          <circle cx="44" cy="72" r="17" stroke="#e8a45e" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4" />
-          <circle cx="44" cy="72" r="3" fill="#e8a45e" />
-          <circle cx="136" cy="72" r="22" stroke="#f7efe6" stroke-width="3.5" />
-          <circle cx="136" cy="72" r="17" stroke="#e8a45e" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 4" />
-          <circle cx="136" cy="72" r="3" fill="#e8a45e" />
-          <path d="M44 72 L84 72 L122 39 L68 39 Z" stroke="#e8a45e" stroke-width="3.2" stroke-linejoin="round" />
-          <line x1="84" y1="72" x2="65" y2="28" stroke="#e8a45e" stroke-width="3.2" stroke-linecap="round" />
-          <line x1="120" y1="33" x2="136" y2="72" stroke="#d96b43" stroke-width="3.2" stroke-linecap="round" />
-          <line x1="56" y1="27" x2="75" y2="27" stroke="#f7efe6" stroke-width="3.6" stroke-linecap="round" />
-          <path d="M120 33 L129 27 L137 27 C146 27 146 43 135 43" stroke="#f7efe6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="84" cy="72" r="6.5" fill="#1e1815" stroke="#f7efe6" stroke-width="2.2" />
-        </svg>
-      </div>
-
-      <div class="art-tile">
-        <svg viewBox="0 0 120 106" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path class="steam" d="M42 36 C39 29 45 24 42 17" stroke="#e8a45e" stroke-width="2.4" stroke-linecap="round" />
-          <path class="steam steam-2" d="M56 34 C53 26 59 21 56 13" stroke="#f7efe6" stroke-width="2.4" stroke-linecap="round" />
-          <path class="steam steam-3" d="M70 36 C67 29 73 24 70 17" stroke="#e8a45e" stroke-width="2.4" stroke-linecap="round" />
-          <ellipse cx="56" cy="87" rx="34" ry="5" fill="#e8a45e" fill-opacity="0.22" />
-          <line x1="25" y1="87" x2="87" y2="87" stroke="#f7efe6" stroke-width="3" stroke-linecap="round" />
-          <path d="M81 51 C96 51 96 72 79 73" stroke="#f7efe6" stroke-width="3.5" stroke-linecap="round" />
-          <path d="M29 45 H83 L78 76 C76 82 68 85 56 85 C44 85 36 82 34 76 L29 45 Z" fill="#d96b43" fill-opacity="0.25" stroke="#f7efe6" stroke-width="3.2" stroke-linejoin="round" />
-          <ellipse cx="56" cy="45" rx="26.5" ry="4.5" fill="#e8a45e" />
-          <ellipse cx="56" cy="65" rx="5.5" ry="7.5" transform="rotate(-22 56 65)" fill="#e8a45e" fill-opacity="0.85" />
-          <path d="M53.5 58.5 C56 63 56 67 58.5 71.5" stroke="#1e1815" stroke-width="1.6" stroke-linecap="round" />
-        </svg>
-      </div>
-    </div>
-
     <div class="hero">
-      <div class="tag">Sábado 26 de diciembre · Alicante</div>
-      <h1>Jesús · <span>29 (veintitodos)</span></h1>
-      <p class="tagline">
-        Último año con un 2 delante. Ese día cambiamos el culotte y el café por celebrar como toca. Sin excusas navideñas.
+      <div class="badge">🎉 Sábado 26 de diciembre · Alicante</div>
+      <h1>Jesús cumple <span>29 años</span></h1>
+      <div class="sub-pill">edición «veintitodos»</div>
+      <p class="intro">
+        Último año con un 2 delante y hay que despedirlo como toca. Venir lleno de turrón de Nochebuena no sirve como excusa.
       </p>
     </div>
 
-    <div class="urgent">
-      ⚡ Confirma cuanto antes para cerrar reserva (o comes de pie)
+    <!-- Imágenes visuales (si algún día quieres usar fotos propias, sustituye cada <svg> por <img src="tu-foto.jpg" alt="">) -->
+    <div class="visual-grid" aria-hidden="true">
+      <!-- Imagen 1: Bicicleta en costa al atardecer -->
+      <div class="img-frame">
+        <svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1d2b53" />
+              <stop offset="58%" stop-color="#7e3f68" />
+              <stop offset="100%" stop-color="#f59e56" />
+            </linearGradient>
+          </defs>
+          <rect width="240" height="140" fill="url(#sky)" />
+          <circle cx="182" cy="54" r="19" fill="#ffd98e" fill-opacity="0.85" />
+          <!-- Mar y carretera -->
+          <rect y="90" width="240" height="16" fill="#234e70" fill-opacity="0.75" />
+          <rect y="104" width="240" height="36" fill="#1b1926" />
+          <line x1="12" y1="121" x2="228" y2="121" stroke="#ffd27d" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="14 12" />
+          <!-- Ruedas -->
+          <circle cx="72" cy="94" r="24" fill="none" stroke="#f8fafc" stroke-width="3.6" />
+          <circle cx="72" cy="94" r="19" fill="none" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="3 4" />
+          <circle cx="168" cy="94" r="24" fill="none" stroke="#f8fafc" stroke-width="3.6" />
+          <circle cx="168" cy="94" r="19" fill="none" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="3 4" />
+          <!-- Cuadro -->
+          <path d="M72 94 L114 94 L151 58 L98 58 Z" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-linejoin="round" />
+          <line x1="114" y1="94" x2="94" y2="46" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round" />
+          <line x1="149" y1="51" x2="168" y2="94" stroke="#f8fafc" stroke-width="3.4" stroke-linecap="round" />
+          <!-- Sillín y manillar -->
+          <line x1="85" y1="45" x2="104" y2="45" stroke="#f8fafc" stroke-width="3.8" stroke-linecap="round" />
+          <path d="M149 51 L159 45 L167 45 C176 45 176 61 165 61" fill="none" stroke="#f8fafc" stroke-width="3.4" stroke-linecap="round" />
+          <circle cx="114" cy="94" r="6.5" fill="#1b1926" stroke="#f8fafc" stroke-width="2.4" />
+        </svg>
+      </div>
+
+      <!-- Imagen 2: Taza de café espresso/latte -->
+      <div class="img-frame">
+        <svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="cafeBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e2235" />
+              <stop offset="100%" stop-color="#35263d" />
+            </linearGradient>
+          </defs>
+          <rect width="180" height="140" fill="url(#cafeBg)" />
+          <circle cx="36" cy="28" r="22" fill="#ffd27d" fill-opacity="0.08" />
+          <circle cx="148" cy="34" r="16" fill="#ff7b54" fill-opacity="0.1" />
+          <!-- Mesa -->
+          <rect y="102" width="180" height="38" fill="#4a3228" />
+          <line x1="0" y1="102" x2="180" y2="102" stroke="#6b4a3b" stroke-width="2" />
+          <!-- Vapor -->
+          <path class="steam" d="M74 44 C70 35 78 29 74 20" fill="none" stroke="#f8fafc" stroke-opacity="0.6" stroke-width="2.4" stroke-linecap="round" />
+          <path class="steam steam-2" d="M92 41 C88 31 96 25 92 15" fill="none" stroke="#f8fafc" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Plato y taza cerámica -->
+          <ellipse cx="86" cy="106" rx="44" ry="7" fill="#15101c" fill-opacity="0.45" />
+          <ellipse cx="86" cy="102" rx="38" ry="5.5" fill="#e2e8f0" />
+          <path d="M115 64 C132 64 132 88 113 89" fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M54 55 H118 L112 91 C109 98 99 101 86 101 C73 101 63 98 60 91 Z" fill="#f8fafc" />
+          <!-- Crema y latte art -->
+          <ellipse cx="86" cy="55" rx="31" ry="6" fill="#b46939" />
+          <path d="M86 57 C82 54 80 52 83 51 C85 50 86 52 86 52 C86 52 87 50 89 51 C92 52 90 54 86 57 Z" fill="#f8efe6" />
+        </svg>
+      </div>
     </div>
 
     <!-- Cuenta atrás -->
@@ -431,60 +511,80 @@
       <div class="cd-box"><span class="cd-num" id="s">--</span><span class="cd-lbl">Seg</span></div>
     </div>
 
-    <!-- El plan -->
-    <div class="plan-grid">
-      <div class="plan-chip">
-        <span class="ico">🍽️</span>
-        <strong>Comida</strong>
-      </div>
-      <div class="plan-chip">
-        <span class="ico">🍹</span>
-        <strong>Tardeo</strong>
-      </div>
-      <div class="plan-chip">
-        <span class="ico">🪩</span>
-        <strong>Lo que surja</strong>
-      </div>
+    <div class="meta-row">
+      <div class="meta-pill">📅 Sáb, 26 de diciembre</div>
+      <div class="meta-pill">📍 Alicante</div>
     </div>
 
-    <div class="divider"></div>
-
-    <!-- Confirmación directa por SMS o Gmail -->
-    <div class="form-title">Confirma en 1 clic 👇</div>
-    <form id="rsvp-form" onsubmit="event.preventDefault();">
-      <input type="text" id="nombre" placeholder="Tu nombre (o +1 si vienes acompañado)" required />
-
-      <select id="plan">
-        <option value="¡A todo! Comida + Tardeo + Lo que surja">🔥 ¡A todo! (modo leyenda)</option>
-        <option value="Directo al tardeo">🍹 Directo al tardeo</option>
-        <option value="Solo comida">🍽️ Solo comida</option>
-        <option value="No puedo ir">😢 No puedo ir (me arrepentiré)</option>
-      </select>
-
-      <input type="text" id="nota" placeholder="Alergias o comentario (opcional)" />
-
-      <div class="send-actions">
-        <a class="btn-send btn-sms" id="sms-btn" href="#">💬 Enviar SMS</a>
-        <a class="btn-send btn-gmail" id="gmail-btn" href="#" target="_blank" rel="noopener noreferrer">📧 Abrir Gmail</a>
+    <!-- El Plan -->
+    <div class="section-label">El Plan</div>
+    <div class="plan-list">
+      <div class="plan-item">
+        <div class="plan-ico">🍽️</div>
+        <div class="plan-body">
+          <strong>Comida</strong>
+          <span>Buena mesa y sobremesa larga para arrancar con fundamento.</span>
+        </div>
       </div>
-    </form>
-
-    <div id="ok-banner" class="ok-banner" role="status">
-      🎉 ¡Casi listo! Pulsa enviar en el SMS o en Gmail para terminar 🥂
-    </div>
-
-    <div class="contact-hint">
-      SMS: 659 077 538 · santillana1879@gmail.com
+      <div class="plan-item">
+        <div class="plan-ico">🍹</div>
+        <div class="plan-body">
+          <strong>Tardeo alicantino</strong>
+          <span>El clásico «nos tomamos una tranquila» que ya sabemos cómo acaba.</span>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-ico">🪩</div>
+        <div class="plan-body">
+          <strong>Y lo que surja</strong>
+          <span>Sabemos a qué hora empezamos, pero el cierre queda abierto.</span>
+        </div>
+      </div>
     </div>
 
     <a
-      class="cal-link"
+      class="cal-btn"
       href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumple+29+(Veintitodos)+de+Jes%C3%BAs&dates=20261226T130000Z/20261226T225900Z&details=Comida,+tardeo+y+lo+que+surja+en+Alicante.&location=Alicante"
       target="_blank"
       rel="noopener noreferrer"
     >
-      🗓️ Guardar 26 dic en Google Calendar
+      🗓️ Guardar fecha en Google Calendar
     </a>
+
+    <div class="divider"></div>
+
+    <!-- Confirmación -->
+    <div class="section-label">Confirma tu asistencia</div>
+    <div class="urgent">
+      ⚡ <strong>Confirma cuanto antes:</strong> pillar mesa en Alicante en Navidad es deporte de riesgo (quien avise tarde come de pie).
+    </div>
+
+    <form id="rsvp-form" onsubmit="event.preventDefault();">
+      <input type="text" id="nombre" placeholder="Tu nombre (añade +1 si vienes acompañado)" />
+
+      <select id="plan">
+        <option value="¡A todo! Comida + Tardeo + Lo que surja">🔥 ¡A todo! Comida + Tardeo + Lo que surja</option>
+        <option value="Directo al tardeo">🍹 Me uno directo en el tardeo</option>
+        <option value="Solo comida">🍽️ Solo puedo ir a la comida</option>
+        <option value="No puedo ir">😢 No puedo ir (me voy a arrepentir)</option>
+      </select>
+
+      <input type="text" id="nota" placeholder="Alergias o algún comentario (opcional)" />
+
+      <div class="send-actions">
+        <a class="btn-send btn-sms" id="sms-btn" href="#">💬 Enviar SMS</a>
+        <a class="btn-send btn-gmail" id="gmail-btn" href="#">📧 Abrir Gmail</a>
+      </div>
+    </form>
+
+    <div id="ok-banner" class="ok-banner" role="status">
+      🎉 ¡Casi listo! Pulsa enviar en la app para confirmar 🥂
+    </div>
+
+    <div class="contact-hint">
+      SMS: <a id="hint-sms" href="sms:+34659077538">659 077 538</a> ·
+      <a id="hint-mail" href="mailto:santillana1879@gmail.com">santillana1879@gmail.com</a>
+    </div>
   </main>
 
   <script>
@@ -497,7 +597,7 @@
       const diff = DESTINO - Date.now();
       if (diff <= 0) {
         document.getElementById("countdown").innerHTML =
-          '<div class="cd-box" style="grid-column:span 4"><span class="cd-num" style="font-size:1.05rem">🎉 ¡Hoy se celebra en Alicante! 🥂</span></div>';
+          '<div class="cd-box" style="grid-column:span 4"><span class="cd-num" style="font-size:1.1rem">🎉 ¡Hoy se celebra en Alicante! 🥂</span></div>';
         return;
       }
       document.getElementById("d").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
@@ -508,90 +608,50 @@
     tick();
     setInterval(tick, 1000);
 
-    // Actualizar enlaces de SMS y Gmail con los datos escritos
+    // Enlaces nativos para SMS y app de Gmail
+    const ua = navigator.userAgent || "";
+    const isIOS =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    const isRestrictedWebView =
+      isAndroid && /; wv\)|Instagram|FBAN|FBAV|Line\/|TikTok/i.test(ua);
+
     const nombreEl = document.getElementById("nombre");
     const planEl = document.getElementById("plan");
     const notaEl = document.getElementById("nota");
     const smsBtn = document.getElementById("sms-btn");
     const gmailBtn = document.getElementById("gmail-btn");
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const hintSms = document.getElementById("hint-sms");
+    const hintMail = document.getElementById("hint-mail");
 
     function syncLinks() {
       const n = nombreEl.value.trim();
       const p = planEl.value;
       const c = notaEl.value.trim();
 
-      // Texto para SMS
       const smsText =
-        `¡Hola Jesús! Confirmo para tu cumple 29 (26 dic, Alicante). ` +
-        `Soy ${n || "(tu nombre)"}, plan: ${p}` +
+        `¡Hola Jesús! ` +
+        (n ? `Soy ${n}. ` : "") +
+        `Confirmo para tu cumple 29 (26 dic, Alicante). Plan: ${p}` +
         (c ? `. Nota: ${c}` : ".");
-      const smsSep = isIOS ? "?&" : "?";
-      smsBtn.href = `sms:${PHONE}${smsSep}body=${encodeURIComponent(smsText)}`;
+      const smsSep = isIOS ? "&" : "?";
+      const smsHref = `sms:${PHONE}${smsSep}body=${encodeURIComponent(smsText)}`;
+      smsBtn.href = smsHref;
+      hintSms.href = smsHref;
 
-      // Texto para Gmail
       const su = encodeURIComponent(`🎂 Confirmación Cumple 29 Jesús${n ? " - " + n : ""}`);
       const bo = encodeURIComponent(
-        `¡Hola Jesús!\n\nConfirmo para el 26 de diciembre en Alicante:\n` +
-        `• Nombre: ${n || "(tu nombre)"}\n` +
+        `¡Hola Jesús!\n\n` +
+        (n ? `Soy ${n} y confirmo ` : `Confirmo `) +
+        `para tu cumple 29 el 26 de diciembre en Alicante:\n` +
         `• Plan: ${p}\n` +
-        `• Nota/Alergias: ${c || "Ninguna"}\n\n¡Nos vemos!`
+        (c ? `• Nota/Alergias: ${c}\n` : "") +
+        `\n¡Nos vemos!`
       );
-      gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${su}&body=${bo}`;
-    }
 
-    nombreEl.addEventListener("input", syncLinks);
-    planEl.addEventListener("change", syncLinks);
-    notaEl.addEventListener("input", syncLinks);
-    syncLinks();
+      const mailtoHref = `mailto:${EMAIL}?subject=${su}&body=${bo}`;
+      const webGmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${su}&body=${bo}`;
+      hintMail.href = mailtoHref;
 
-    // Validar que haya puesto su nombre antes de abrir SMS o Gmail y lanzar confeti
-    function handleConfirm(e) {
-      if (!nombreEl.value.trim()) {
-        e.preventDefault();
-        nombreEl.focus();
-        nombreEl.reportValidity();
-        return;
-      }
-      document.getElementById("ok-banner").classList.add("show");
-      launchConfetti();
-    }
-
-    smsBtn.addEventListener("click", handleConfirm);
-    gmailBtn.addEventListener("click", handleConfirm);
-
-    // Confeti
-    function launchConfetti() {
-      const canvas = document.getElementById("confetti");
-      const ctx = canvas.getContext("2d");
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const colors = ["#e8a45e", "#d96b43", "#f7efe6", "#34d399"];
-      let pts = Array.from({ length: 75 }, () => ({
-        x: canvas.width / 2 + (Math.random() - 0.5) * 160,
-        y: canvas.height * 0.5,
-        vx: (Math.random() - 0.5) * 10,
-        vy: -(Math.random() * 9 + 4),
-        s: Math.random() * 6 + 4,
-        c: colors[Math.floor(Math.random() * colors.length)],
-        a: 1
-      }));
-
-      (function anim() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pts.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.25;
-          p.a -= 0.012;
-          ctx.globalAlpha = Math.max(p.a, 0);
-          ctx.fillStyle = p.c;
-          ctx.fillRect(p.x, p.y, p.s, p.s * 0.6);
-        });
-        pts = pts.filter(p => p.a > 0);
-        if (pts.length) requestAnimationFrame(anim);
-      })();
-    }
-  </script>
-</body>
-</html>
+      if (isIOS) {
